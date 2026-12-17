@@ -52,7 +52,7 @@ export interface RolePermissionItem {
 }
 
  const API_BASE =
-   process.env.NEXT_PUBLIC_BHOJAN_API_URL || "https://localhost:7161/api/v1";
+   process.env.NEXT_PUBLIC_BHOJAN_API_URL || "http://103.174.103.61:8097/api/v1";
 
 // Helper to construct a client-side JWT token if missing from local storage
 export function generateClientToken(email: string = 'admin@bhojan.com', role: string = 'admin', name: string = 'Admin Operator'): string {
