@@ -1,0 +1,8 @@
+{
+  "name": "StoreFront Enterprise",
+  "description": "All-in-one retail store management suite featuring customer storefront, real-time POS billing, SKU & barcode inventory control, order fulfillment, and modular business analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
