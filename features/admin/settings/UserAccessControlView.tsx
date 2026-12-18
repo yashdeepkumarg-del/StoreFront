@@ -387,90 +387,87 @@ export default function UserAccessControlView() {
         </div>
       )}
 
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-            User Access Control
-          </h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
-            {accessProfile.roleTier === 'app_admin'
-              ? 'Manage App Admins, Store Admins, Cashiers, Store scopes, and multi-Outlet mappings'
-              : 'Manage staff & Cashier accounts within your assigned Store and mapped Outlets'}
-          </p>
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <Users className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              User Access Control
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              {accessProfile.roleTier === 'app_admin'
+                ? 'Manage App Admins, Store Admins, Cashiers, Store scopes, and multi-Outlet mappings'
+                : 'Manage staff & Cashier accounts within your assigned Store and mapped Outlets'}
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={loadData}
-            disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
-          >
-            <RefreshCw className={`h-4 w-4 text-zinc-500 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
-          </button>
+        <div className="flex items-center gap-2">
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Add User
           </button>
+          <button
+            onClick={loadData}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
         </div>
       </div>
 
-      {/* 4 Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-              Scoped Users
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-800">
-              <Users className="h-4 w-4" />
-            </span>
+      {/* 4 Vibrant WMS Summary Cards */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dms-kpi-card dms-kpi-blue p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <Users className="h-4 w-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">
+            Scoped Users
           </div>
-          <div className="mt-2.5 text-2xl font-bold text-zinc-950">{stats.total}</div>
-          <p className="mt-0.5 text-xs text-zinc-500">Accounts visible in your scope</p>
+          <div className="mt-1.5 text-2xl font-extrabold text-white">{stats.total}</div>
+          <p className="mt-1 text-xs text-white/90 font-medium">Accounts visible in your scope</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-              Active Access
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-              <UserCheck className="h-4 w-4" />
-            </span>
+        <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <UserCheck className="h-4 w-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">
+            Active Access
           </div>
-          <div className="mt-2.5 text-2xl font-bold text-emerald-600">{stats.active}</div>
-          <p className="mt-0.5 text-xs text-zinc-500">Enabled to sign in &amp; operate</p>
+          <div className="mt-1.5 text-2xl font-extrabold text-white">{stats.active}</div>
+          <p className="mt-1 text-xs text-white/90 font-medium">Enabled to sign in &amp; operate</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-              Suspended / Inactive
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
-              <UserX className="h-4 w-4" />
-            </span>
+        <div className="dms-kpi-card dms-kpi-red p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <UserX className="h-4 w-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">
+            Suspended / Inactive
           </div>
-          <div className="mt-2.5 text-2xl font-bold text-rose-600">{stats.inactive}</div>
-          <p className="mt-0.5 text-xs text-zinc-500">Blocked from login</p>
+          <div className="mt-1.5 text-2xl font-extrabold text-white">{stats.inactive}</div>
+          <p className="mt-1 text-xs text-white/90 font-medium">Blocked from login</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-              Assignable Roles
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
-              <ShieldCheck className="h-4 w-4" />
-            </span>
+        <div className="dms-kpi-card dms-kpi-violet p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <ShieldCheck className="h-4 w-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">
+            Assignable Roles
           </div>
-          <div className="mt-2.5 text-2xl font-bold text-zinc-950">{stats.rolesCount}</div>
-          <p className="mt-0.5 text-xs text-zinc-500">Role tiers in your authority</p>
+          <div className="mt-1.5 text-2xl font-extrabold text-white">{stats.rolesCount}</div>
+          <p className="mt-1 text-xs text-white/90 font-medium">Role tiers in your authority</p>
         </div>
       </div>
 
@@ -483,7 +480,7 @@ export default function UserAccessControlView() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by user name, email, or phone..."
-            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -491,7 +488,7 @@ export default function UserAccessControlView() {
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
           aria-label="Filter by role"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           <option value="All">All Roles</option>
           {roles.map((r) => (
@@ -505,7 +502,7 @@ export default function UserAccessControlView() {
           value={branchFilter}
           onChange={(e) => setBranchFilter(e.target.value)}
           aria-label="Filter by outlet"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           <option value="All">All Accessible Outlets</option>
           {branches.map((b) => (
@@ -519,7 +516,7 @@ export default function UserAccessControlView() {
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'All' | 'Active' | 'Inactive')}
           aria-label="Filter by status"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           <option value="All">All Access States</option>
           <option value="Active">Active Only</option>
@@ -533,6 +530,7 @@ export default function UserAccessControlView() {
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-zinc-200 bg-zinc-50 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               <tr>
+                <th className="w-16 text-center">Sr. No</th>
                 <th className="px-4 py-3">User Account</th>
                 <th className="px-3 py-3">Email &amp; Phone</th>
                 <th className="px-3 py-3">Role Tier</th>
@@ -544,18 +542,18 @@ export default function UserAccessControlView() {
             <tbody className="divide-y divide-zinc-100">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-sm text-zinc-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-sm text-zinc-500">
                     Loading user access directory...
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-sm text-zinc-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-sm text-zinc-500">
                     No user accounts match the current filters.
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map((u) => {
+                filteredUsers.map((u, idx) => {
                   const fullName = `${u.firstName} ${u.lastName}`.trim() || `User #${u.id}`;
                   const roleLabel = u.roleId
                     ? roleNameById.get(u.roleId) || `Role #${u.roleId}`
@@ -575,6 +573,7 @@ export default function UserAccessControlView() {
 
                   return (
                     <tr key={u.id} className="hover:bg-zinc-50/80">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-xs font-bold text-white">
@@ -604,7 +603,7 @@ export default function UserAccessControlView() {
                             u.roleId === 1
                               ? 'border-zinc-900 bg-zinc-950 text-white'
                               : u.roleId === 2
-                              ? 'border-orange-200 bg-orange-50 text-orange-700'
+                              ? 'border-blue-200 bg-blue-50 text-blue-700'
                               : 'border-zinc-200 bg-zinc-100 text-zinc-800'
                           }`}
                         >
@@ -613,7 +612,7 @@ export default function UserAccessControlView() {
                       </td>
                       <td className="px-3 py-3 text-xs text-zinc-700 space-y-1">
                         <div className="flex items-center gap-1.5 font-semibold text-zinc-800">
-                          <Store className="h-3.5 w-3.5 text-orange-600 shrink-0" />
+                          <Store className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                           <span>{storeLabel}</span>
                         </div>
                         {u.roleId !== 1 && mappedBranchIds.length > 0 && (
@@ -735,7 +734,7 @@ export default function UserAccessControlView() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="e.g. Rohan"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -748,7 +747,7 @@ export default function UserAccessControlView() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="e.g. Sharma"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -762,7 +761,7 @@ export default function UserAccessControlView() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="cashier@storefront.local"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 disabled:bg-zinc-100 disabled:text-zinc-500 focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 disabled:bg-zinc-100 disabled:text-zinc-500 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -774,7 +773,7 @@ export default function UserAccessControlView() {
                   value={mobileNumber}
                   onChange={(e) => setMobileNumber(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               {!editingUser && (
@@ -788,7 +787,7 @@ export default function UserAccessControlView() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
               )}
@@ -799,7 +798,7 @@ export default function UserAccessControlView() {
                 <select
                   value={roleId}
                   onChange={(e) => setRoleId(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={String(r.id)}>
@@ -826,7 +825,7 @@ export default function UserAccessControlView() {
                       setBranchId(String(storeOutlets[0]?.id || ''));
                       setSelectedBranchIds(storeOutlets[0] ? [storeOutlets[0].id] : []);
                     }}
-                    className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 disabled:bg-zinc-100 focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 disabled:bg-zinc-100 focus:border-blue-500 focus:outline-none"
                   >
                     {stores.map((s) => (
                       <option key={s.id} value={String(s.id)}>
@@ -850,13 +849,13 @@ export default function UserAccessControlView() {
                       {branchesForSelectedStore.map((b) => (
                         <label
                           key={b.id}
-                          className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-800 cursor-pointer hover:border-orange-400"
+                          className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-800 cursor-pointer hover:border-blue-400"
                         >
                           <input
                             type="checkbox"
                             checked={selectedBranchIds.includes(b.id)}
                             onChange={() => toggleOutletSelection(b.id)}
-                            className="h-4 w-4 rounded border-zinc-300 text-orange-600 focus:ring-orange-500"
+                            className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
                           />
                           <span>
                             {b.branchName} ({b.branchCode})
@@ -876,7 +875,7 @@ export default function UserAccessControlView() {
                   <select
                     value={branchId}
                     onChange={(e) => setBranchId(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                   >
                     {branchesForSelectedStore.map((b) => (
                       <option key={b.id} value={String(b.id)}>
@@ -899,7 +898,7 @@ export default function UserAccessControlView() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50 cursor-pointer"
+                className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : editingUser ? 'Save Changes' : 'Create User'}
               </button>
@@ -949,7 +948,7 @@ export default function UserAccessControlView() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -962,7 +961,7 @@ export default function UserAccessControlView() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
             </div>

@@ -340,7 +340,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
     <div className="space-y-6 animate-fade-in relative">
       
       {alertMsg && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-orange-600 text-white px-6 py-3 rounded-full shadow-2xl border border-orange-500 font-semibold text-sm">
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-blue-600 text-white px-6 py-3 rounded-full shadow-2xl border border-blue-500 font-semibold text-sm">
           {alertMsg}
         </div>
       )}
@@ -350,14 +350,19 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
          ---------------------------------------------------- */}
       {!isAttendanceView && !isRolesView && !isCustomersView && !isLoyaltyView && !isReviewsView && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Staff Roster &amp; Salaries</h2>
-              <p className="text-slate-500 text-xs">Manage active store employees, salaries, and assign system access designations</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Users className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Staff Roster &amp; Salaries</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Manage active store employees, salaries, and assign system access designations</p>
+              </div>
             </div>
             <button 
               onClick={() => setIsAddEmployeeOpen(true)}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" /> Add New Staff
             </button>
@@ -366,7 +371,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
           {isAddEmployeeOpen && (
             <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg animate-scale-up">
               <form onSubmit={handleAddEmployeeSubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-500 uppercase font-bold">New Employee Specifications</p>
+                <p className="text-xs font-mono text-blue-500 uppercase font-bold">New Employee Specifications</p>
                 <div className="grid grid-cols-2 gap-4 text-slate-900">
                   <div className="space-y-1">
                     <label className="text-[10px] font-mono text-slate-500">Worker Name</label>
@@ -443,7 +448,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setIsAddEmployeeOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                  <button type="submit" disabled={isSubmitting} className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 rounded-lg text-xs font-bold cursor-pointer text-white flex items-center gap-1">
+                  <button type="submit" disabled={isSubmitting} className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg text-xs font-bold cursor-pointer text-white flex items-center gap-1">
                     {isSubmitting ? 'Registering...' : 'Register Employee (POST /api/v1/users)'}
                   </button>
                 </div>
@@ -453,11 +458,11 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
 
           {/* EDIT EMPLOYEE MODAL */}
           {editingEmployee && (
-            <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
               <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg w-full animate-scale-up space-y-4">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-3">
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <Edit className="w-4 h-4 text-orange-500" /> Edit Staff Details (PUT /users/{editingEmployee.id})
+                    <Edit className="w-4 h-4 text-blue-500" /> Edit Staff Details (PUT /users/{editingEmployee.id})
                   </h3>
                   <button onClick={() => setEditingEmployee(null)} className="text-slate-500 hover:text-white">✕</button>
                 </div>
@@ -523,7 +528,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   </div>
                   <div className="flex gap-3 justify-end pt-2">
                     <button type="button" onClick={() => setEditingEmployee(null)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs text-slate-700">Cancel</button>
-                    <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold text-white">Save Changes</button>
+                    <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold text-white">Save Changes</button>
                   </div>
                 </form>
               </div>
@@ -532,11 +537,11 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
 
           {/* RESET PASSWORD MODAL */}
           {resetPwdEmployee && (
-            <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
               <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full animate-scale-up space-y-4">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-3">
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <Key className="w-4 h-4 text-orange-500" /> Reset Password (PATCH /users/{resetPwdEmployee.id}/reset-password)
+                    <Key className="w-4 h-4 text-blue-500" /> Reset Password (PATCH /users/{resetPwdEmployee.id}/reset-password)
                   </h3>
                   <button onClick={() => setResetPwdEmployee(null)} className="text-slate-500 hover:text-white">✕</button>
                 </div>
@@ -557,7 +562,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   </div>
                   <div className="flex gap-3 justify-end pt-2">
                     <button type="button" onClick={() => setResetPwdEmployee(null)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs text-slate-700">Cancel</button>
-                    <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold text-white">Confirm Reset</button>
+                    <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold text-white">Confirm Reset</button>
                   </div>
                 </form>
               </div>
@@ -569,6 +574,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Staff Member</th>
                     <th className="p-4">Designation</th>
                     <th className="p-4">Contact coordinates</th>
@@ -578,8 +584,9 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-xs">
-                  {employees.map((emp) => (
+                  {employees.map((emp, idx) => (
                     <tr key={emp.id} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4">
                         <p className="font-bold text-slate-900">{emp.name}</p>
                         <p className="text-[10px] text-slate-500">ID: {emp.id} {emp.username ? `• @${emp.username}` : ''}</p>
@@ -655,21 +662,24 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
          ---------------------------------------------------- */}
       {isAttendanceView && (
         <>
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-
-          <div>
-             <h2 className="font-display text-2xl font-black text-slate-900">Shift Attendance &amp; Payroll Register</h2>
-              <p className="text-slate-500 text-xs">Integrated Live Attendance API (/api/v1/attendance) with real-time check-in, check-out and expenses ledger</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <CalendarCheck className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Shift Attendance &amp; Payroll Register</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Live attendance register with real-time check-in, check-out and shift tracking</p>
+              </div>
             </div>
             <button 
               onClick={() => {
- setSelectedStaffId('');
+                setSelectedStaffId('');
                 setStaffSearchQuery('');
                 setIsSearchDropdownOpen(false);
-
                 setIsCheckInModalOpen(true);
               }}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-lg shadow-orange-600/20"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <LogIn className="w-4 h-4" /> Check-In Staff
             </button>
@@ -693,19 +703,19 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
               </p>
             </div>
             <div className="bg-white border border-slate-200 p-4 rounded-2xl space-y-1">
-              <span className="text-[10px] font-mono text-orange-500 uppercase font-bold">Shift Wage Outflow</span>
-              <p className="text-xl font-bold font-mono text-orange-600">
+              <span className="text-[10px] font-mono text-blue-500 uppercase font-bold">Shift Wage Outflow</span>
+              <p className="text-xl font-bold font-mono text-blue-600">
                 ₹{attendanceRecords.reduce((s, r) => s + (r.wageCost || 800), 0).toLocaleString()}
               </p>
             </div>
           </div>
                {/* CHECK IN MODAL */}
           {isCheckInModalOpen && (
-            <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
               <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full animate-scale-up space-y-4">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-3">
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <LogIn className="w-4 h-4 text-orange-500" /> Staff Shift Check-In
+                    <LogIn className="w-4 h-4 text-blue-500" /> Staff Shift Check-In
                   </h3>
                   <button onClick={() => setIsCheckInModalOpen(false)} className="text-slate-500 hover:text-white text-sm">✕</button>
                 </div>
@@ -729,7 +739,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                             setSelectedStaffId('');
                           }
                         }}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 placeholder-slate-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 placeholder-slate-500"
                          />
  {selectedStaffId && (
                         <span className="absolute right-3 top-2.5 text-[10px] font-mono font-bold text-emerald-600">
@@ -752,7 +762,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                                   setStaffSearchQuery(emp.name);
                                   setIsSearchDropdownOpen(false);
                                 }}
-                      className="w-full text-left px-3 py-2.5 text-xs text-slate-800 hover:bg-orange-600/20 hover:text-white transition-all cursor-pointer font-medium"
+                      className="w-full text-left px-3 py-2.5 text-xs text-slate-800 hover:bg-blue-600/20 hover:text-white transition-all cursor-pointer font-medium"
                               >
                                 {emp.name}
                               </button>
@@ -791,7 +801,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   </div>
                     <div className="flex gap-3 justify-end pt-2">
                     <button type="button" onClick={() => setIsCheckInModalOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                    <button type="submit" disabled={isSubmitting} className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold rounded-lg text-xs cursor-pointer flex items-center gap-1">
+                    <button type="submit" disabled={isSubmitting} className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-lg text-xs cursor-pointer flex items-center gap-1">
                       {isSubmitting ? 'Checking in...' : 'Record Check-In'}
                     </button>
                   </div>
@@ -801,7 +811,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
           )}
             {/* EDIT ATTENDANCE MODAL */}
           {editingAtt && (
-            <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
               <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full animate-scale-up space-y-4">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-3">
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
@@ -876,6 +886,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Staff Member</th>
                     <th className="p-4">Shift &amp; Date</th>
                     <th className="p-4 font-mono">Check-In Time</th>
@@ -886,12 +897,13 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-xs">
-                  {attendanceRecords.map((rec) => {
+                  {attendanceRecords.map((rec, idx) => {
                     const isCheckedIn = rec.checkInTime && (!rec.checkOutTime || rec.checkOutTime === '');
                     const isCompleted = rec.status === 'Completed' || rec.checkOutTime;
 
                     return (
                       <tr key={rec.id} className="hover:bg-slate-100 transition-all font-mono text-slate-700">
+                        <td className="text-center font-semibold text-slate-500 font-sans">{idx + 1}</td>
                         <td className="p-4 font-sans font-bold text-slate-900">
                           <div>
                             <p>{rec.userName || 'Staff Member'}</p>
@@ -902,7 +914,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                         </td>
                         <td className="p-4 font-sans">
                           <div>
-                            <span className="px-2 py-0.5 bg-slate-50 border border-slate-200 rounded text-[10px] text-orange-600 font-bold">
+                            <span className="px-2 py-0.5 bg-slate-50 border border-slate-200 rounded text-[10px] text-blue-600 font-bold">
                               {rec.shift || 'Morning'}
                             </span>
                             <p className="text-[10px] text-slate-500 mt-1">{rec.date}</p>
@@ -995,35 +1007,42 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
          ---------------------------------------------------- */}
       {isRolesView && (
         <>
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Job Role Classifications</h2>
-            <p className="text-slate-500 text-xs">System permissions, access authorization layers, and salary ranges per role</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Shield className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Job Role Classifications</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">System permissions, access authorization layers, and salary ranges per role</p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { title: 'Admin Command', role: 'Admin', permission: 'Unrestricted System Access', icon: Shield, desc: 'Root controls, system configurations, audits and core payout logs.' },
-              { title: 'Store Manager', role: 'Manager', permission: 'Full operational access', icon: Users, desc: 'Handles fulfillment orders, stock alerts, suppliers, and staff rosters.' },
-              { title: 'Cashier POS Operator', role: 'Cashier', permission: 'Billing terminal controls', icon: Award, desc: 'Processes counter POS checkouts, barcode scans, and customer returns.' },
-              { title: 'Inventory & Fulfillment', role: 'Kitchen', permission: 'Stock & Dispatch updates', icon: CalendarCheck, desc: 'Manages SKU restocks, purchase orders, packing, and dispatch queues.' }
+              { title: 'Admin Command', role: 'Admin', permission: 'Unrestricted System Access', icon: Shield, cardClass: 'dms-kpi-blue', desc: 'Root controls, system configurations, audits and core payout logs.' },
+              { title: 'Store Manager', role: 'Manager', permission: 'Full operational access', icon: Users, cardClass: 'dms-kpi-violet', desc: 'Handles fulfillment orders, stock alerts, suppliers, and staff rosters.' },
+              { title: 'Cashier POS Operator', role: 'Cashier', permission: 'Billing terminal controls', icon: Award, cardClass: 'dms-kpi-emerald', desc: 'Processes counter POS checkouts, barcode scans, and customer returns.' },
+              { title: 'Inventory & Fulfillment', role: 'Kitchen', permission: 'Stock & Dispatch updates', icon: CalendarCheck, cardClass: 'dms-kpi-amber', desc: 'Manages SKU restocks, purchase orders, packing, and dispatch queues.' }
             ].map((obj, i) => {
               const matchedWorkers = employees.filter(e => e.role === obj.role);
               const IconComp = obj.icon;
 
               return (
-                <div key={i} className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4">
-                  <div className="flex justify-between items-start">
-                    <span className="p-2.5 bg-orange-600/10 text-orange-500 rounded-xl">
+                <div key={i} className={`dms-kpi-card ${obj.cardClass} p-5 space-y-4 text-white`}>
+                  <div className="flex justify-between items-start gap-2">
+                    <span className="w-10 h-10 rounded-[12px] bg-white/18 border border-white/28 grid place-items-center text-white shrink-0">
                       <IconComp className="w-5 h-5" />
                     </span>
-                    <span className="text-[10px] font-mono uppercase bg-slate-50 border border-slate-200 text-orange-500 font-bold px-2.5 py-0.5 rounded">
+                    <span className="text-[10px] uppercase bg-white/18 border border-white/30 text-white font-bold px-2.5 py-0.5 rounded-full">
                       {matchedWorkers.length} Workers
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-base">{obj.title}</h3>
-                    <p className="text-[11px] font-mono text-slate-500 mt-1 uppercase tracking-wider font-semibold text-orange-600">{obj.permission}</p>
-                    <p className="text-xs text-slate-500 leading-relaxed mt-2">{obj.desc}</p>
+                    <h3 className="font-extrabold text-white text-base leading-snug">{obj.title}</h3>
+                    <p className="text-[10px] text-white/85 mt-1 uppercase tracking-wider font-bold">{obj.permission}</p>
+                    <p className="text-xs text-white/90 leading-relaxed mt-2">{obj.desc}</p>
                   </div>
                 </div>
               );
@@ -1037,16 +1056,24 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
          ---------------------------------------------------- */}
       {isCustomersView && (
         <>
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">CRM Customer Directory</h2>
-            <p className="text-slate-500 text-xs">Review registered retail shoppers, lifetime spending patterns and order logs</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Users className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">CRM Customer Directory</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Review registered retail shoppers, lifetime spending patterns and order logs</p>
+              </div>
+            </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="wms-card">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Customer Name</th>
                     <th className="p-4">Phone Number</th>
                     <th className="p-4 font-mono">Email Address</th>
@@ -1058,13 +1085,14 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                 <tbody className="divide-y divide-slate-200 text-xs">
                   {uniqueCustomers.map((cust, idx) => (
                     <tr key={idx} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4 font-bold text-slate-900">{cust.name}</td>
                       <td className="p-4 font-mono text-slate-700">{cust.phone}</td>
                       <td className="p-4 font-mono text-slate-500">{cust.email}</td>
                       <td className="p-4 font-mono text-slate-700">{cust.totalOrders} bills</td>
-                      <td className="p-4 font-mono font-bold text-orange-500">₹{cust.totalSpent.toLocaleString()}</td>
+                      <td className="p-4 font-mono font-bold text-blue-500">₹{cust.totalSpent.toLocaleString()}</td>
                       <td className="p-4 text-center">
-                        <span className={`px-2.5 py-0.5 rounded text-[9px] font-bold ${cust.totalSpent > 2000 ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`px-2.5 py-0.5 rounded text-[9px] font-bold ${cust.totalSpent > 2000 ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
                           {cust.totalSpent > 2000 ? 'VIP PLATINUM' : 'REGULAR SILVER'}
                         </span>
                       </td>
@@ -1072,7 +1100,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   ))}
                   {uniqueCustomers.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="p-8 text-center text-slate-500 font-mono">
+                      <td colSpan={7} className="p-8 text-center text-slate-500 font-mono">
                         No registered customers detected. Complete checkouts to generate logs!
                       </td>
                     </tr>
@@ -1089,15 +1117,22 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
          ---------------------------------------------------- */}
       {isLoyaltyView && (
         <>
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Coupons, Promotions &amp; Loyalty</h2>
-            <p className="text-slate-500 text-xs">Create promotional discount codes for checkout and audit customer loyalty points</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Award className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Coupons, Promotions &amp; Loyalty</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Create promotional discount codes for checkout and audit customer loyalty points</p>
+              </div>
+            </div>
           </div>
 
           {/* Retail Coupons & Promotions Manager */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5 bg-white border border-slate-200 p-6 rounded-2xl space-y-4">
-              <div className="flex items-center gap-2 text-orange-500">
+              <div className="flex items-center gap-2 text-blue-500">
                 <Tag className="w-4 h-4" />
                 <p className="text-xs font-mono uppercase font-bold">Create Promo Coupon</p>
               </div>
@@ -1111,7 +1146,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                       placeholder="e.g. SAVE20"
                       value={newCouponCode}
                       onChange={(e) => setNewCouponCode(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1161,7 +1196,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer"
                 >
                   Activate Promo Code
                 </button>
@@ -1177,7 +1212,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   <div key={c.code} className="p-4 flex items-center justify-between gap-4 hover:bg-slate-100 text-xs">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 bg-orange-500/15 text-orange-600 border border-orange-500/30 rounded font-mono font-bold">
+                        <span className="px-2.5 py-0.5 bg-blue-500/15 text-blue-600 border border-blue-500/30 rounded font-mono font-bold">
                           {c.code}
                         </span>
                         <span className="text-emerald-600 font-mono font-bold">
@@ -1211,6 +1246,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                 <table className="w-full text-left">
                   <thead>
                     <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                      <th className="w-16 text-center">Sr. No</th>
                       <th className="p-4">Customer Name</th>
                       <th className="p-4">Contact Phone</th>
                       <th className="p-4">Accumulated Points</th>
@@ -1220,6 +1256,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                   <tbody className="divide-y divide-slate-200 text-xs">
                     {uniqueCustomers.map((cust, idx) => (
                       <tr key={idx} className="hover:bg-slate-100 transition-all">
+                        <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                         <td className="p-4 font-bold text-slate-900">{cust.name}</td>
                         <td className="p-4 font-mono text-slate-500">{cust.phone}</td>
                         <td className="p-4">
@@ -1235,7 +1272,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                     ))}
                     {uniqueCustomers.length === 0 && (
                       <tr>
-                        <td colSpan={4} className="p-8 text-center text-slate-500 font-mono">
+                        <td colSpan={5} className="p-8 text-center text-slate-500 font-mono">
                           No active loyalty points generated yet.
                         </td>
                       </tr>
@@ -1246,7 +1283,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
             </div>
 
             <div className="lg:col-span-4 bg-white border border-slate-200 p-6 rounded-2xl space-y-4">
-              <div className="p-3 bg-orange-600/10 text-orange-500 rounded-xl w-fit">
+              <div className="p-3 bg-blue-600/10 text-blue-500 rounded-xl w-fit">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
@@ -1256,7 +1293,7 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
               <div className="space-y-2 border-t border-slate-200 pt-4 text-xs font-mono">
                 <div className="flex justify-between"><span>Spend Ratio:</span> <span className="text-slate-900">₹10 = 1 loyalty point</span></div>
                 <div className="flex justify-between"><span>Redeem Ratio:</span> <span className="text-slate-900">1 point = ₹0.50 cash discount</span></div>
-                <div className="flex justify-between text-orange-500"><span>VIP Eligibility:</span> <span>&gt; 200 points (₹2000 spent)</span></div>
+                <div className="flex justify-between text-blue-500"><span>VIP Eligibility:</span> <span>&gt; 200 points (₹2000 spent)</span></div>
               </div>
             </div>
           </div>
@@ -1281,9 +1318,9 @@ const handleEditAttOpen = (rec: AttendanceRecord) => {
                     <h4 className="font-bold text-slate-900 text-sm">{rev.customer}</h4>
                     <p className="text-[10px] text-slate-500 font-mono">Reviewed item: {rev.dish}</p>
                   </div>
-                  <div className="flex items-center gap-0.5 text-orange-500">
+                  <div className="flex items-center gap-0.5 text-blue-500">
                     {Array.from({ length: rev.rating }).map((_, r) => (
-                      <Star key={r} className="w-3.5 h-3.5 fill-orange-500 stroke-none" />
+                      <Star key={r} className="w-3.5 h-3.5 fill-blue-500 stroke-none" />
                     ))}
                   </div>
                 </div>

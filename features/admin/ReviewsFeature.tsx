@@ -133,102 +133,99 @@ export default function ReviewsFeature() {
     <div className="space-y-6 animate-fade-in relative pb-12">
       {/* Toast Alert */}
       {alertMsg && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-white text-slate-900 px-6 py-3 rounded-full shadow-2xl border border-orange-500 font-medium text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-orange-600" />
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-white text-slate-900 px-6 py-3 rounded-full shadow-2xl border border-blue-500 font-medium text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-blue-600" />
           <span>{alertMsg}</span>
         </div>
       )}
 
-      {/* Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 p-6 rounded-2xl">
-        <div>
-          <div className="flex items-center gap-2">
-            <MessageSquare className="w-6 h-6 text-orange-500" />
-            <h2 className="font-display text-2xl font-black text-slate-900">Reviews & Feedback Studio</h2>
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <MessageSquare className="w-6 h-6 text-white" />
           </div>
-          <p className="text-slate-500 text-xs mt-1">
-            Manage customer feedback, ratings, and testimonials
-          </p>
+          <div className="min-w-0">
+            <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Reviews &amp; Feedback Studio
+            </h2>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Manage customer feedback, ratings, and testimonials
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer border border-slate-200"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Sync Reviews</span>
-          </button>
-
+        <div className="flex items-center gap-2">
           <button
             onClick={openAddModal}
-            className="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-orange-600/20"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add Review</span>
+          </button>
+          <button
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold cursor-pointer transition-all"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <span>Sync Reviews</span>
           </button>
         </div>
       </div>
 
       {/* Metrics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 p-5 rounded-2xl flex items-center justify-between">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Total Reviews</p>
-            <p className="text-2xl font-black font-mono text-slate-900 mt-1">{totalReviews}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center">
-            <MessageSquare className="w-5 h-5" />
-          </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="dms-kpi-card dms-kpi-blue p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <MessageSquare className="w-4 h-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Total Reviews</div>
+          <div className="text-white text-2xl font-extrabold mt-1.5">{totalReviews}</div>
+          <div className="text-white/90 text-xs mt-1 font-medium">Customer feedback entries</div>
         </div>
 
-        <div className="bg-white border border-slate-200 p-5 rounded-2xl flex items-center justify-between">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Average Score</p>
-            <div className="flex items-center gap-2 mt-1">
-              <p className="text-2xl font-black font-mono text-amber-700">{avgRating}</p>
-              <div className="flex text-amber-700">
-                <Star className="w-4 h-4 fill-amber-400 text-amber-700" />
-              </div>
-            </div>
+        <div className="dms-kpi-card dms-kpi-amber p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <Star className="w-4 h-4 fill-white" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Average Score</div>
+          <div className="text-white text-2xl font-extrabold mt-1.5 flex items-center gap-1.5">
+            {avgRating} <Star className="w-5 h-5 fill-white text-white" />
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
-            <Star className="w-5 h-5 fill-amber-500" />
-          </div>
+          <div className="text-white/90 text-xs mt-1 font-medium">Overall store rating</div>
         </div>
 
-        <div className="bg-white border border-slate-200 p-5 rounded-2xl flex items-center justify-between">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">5-Star Ratings</p>
-            <p className="text-2xl font-black font-mono text-emerald-600 mt-1">{fiveStarCount}</p>
-          </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-            <ThumbsUp className="w-5 h-5" />
-          </div>
+        <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+          <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+            <ThumbsUp className="w-4 h-4" />
+          </span>
+          <div className="pr-10 text-white/88 text-[0.7rem] font-bold uppercase tracking-[0.04em]">5-Star Ratings</div>
+          <div className="text-white text-2xl font-extrabold mt-1.5">{fiveStarCount}</div>
+          <div className="text-white/90 text-xs mt-1 font-medium">Top-rated experiences</div>
         </div>
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col md:flex-row gap-4 items-center justify-between">
+      <div className="wms-card p-4 flex flex-col md:flex-row gap-4 items-center justify-between">
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             placeholder="Search by customer name or text..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl focus:outline-none focus:border-orange-500 placeholder-slate-500"
+            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl focus:outline-none focus:border-blue-500 placeholder-slate-400"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto">
-          <span className="text-[10px] font-mono uppercase text-slate-500 font-bold flex items-center gap-1">
+          <span className="text-[10px] uppercase text-slate-500 font-bold flex items-center gap-1">
             <Filter className="w-3 h-3" /> Filter:
           </span>
           <button
             onClick={() => setRatingFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${ratingFilter === 'all' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-500 hover:text-white'}`}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${ratingFilter === 'all' ? 'bg-gradient-to-br from-[#102B6B] to-[#2563EB] border-[#1D4ED8] text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-[#2563EB] hover:text-[#1D4ED8]'}`}
           >
             All Ratings
           </button>
@@ -236,21 +233,22 @@ export default function ReviewsFeature() {
             <button
               key={star}
               onClick={() => setRatingFilter(star)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${ratingFilter === star ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-500 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border ${ratingFilter === star ? 'bg-gradient-to-br from-[#102B6B] to-[#2563EB] border-[#1D4ED8] text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-[#2563EB] hover:text-[#1D4ED8]'}`}
             >
               <span>{star}</span>
-              <Star className="w-3 h-3 fill-amber-400 text-amber-700" />
+              <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
             </button>
           ))}
         </div>
       </div>
 
       {/* Review List Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <div className="wms-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700">
             <thead className="bg-slate-50 text-slate-500 uppercase font-mono text-[10px] tracking-wider border-b border-slate-200">
               <tr>
+                <th className="w-16 text-center">Sr. No</th>
                 <th className="p-4">ID</th>
                 <th className="p-4">Customer Name</th>
                 <th className="p-4">Rating</th>
@@ -262,8 +260,9 @@ export default function ReviewsFeature() {
             </thead>
             <tbody className="divide-y divide-slate-200">
               {filteredReviews.length > 0 ? (
-                filteredReviews.map((rev) => (
+                filteredReviews.map((rev, idx) => (
                   <tr key={rev.id} className="hover:bg-slate-100 transition-all">
+                    <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                     <td className="p-4 font-mono text-slate-500">#{rev.id}</td>
                     <td className="p-4 font-bold text-slate-900">{rev.name}</td>
                     <td className="p-4">
@@ -318,7 +317,7 @@ export default function ReviewsFeature() {
 
       {/* --- ADD REVIEW MODAL --- */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <div>
@@ -336,7 +335,7 @@ export default function ReviewsFeature() {
                   placeholder="e.g. Aarav Sharma"
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                 />
               </div>
 
@@ -364,7 +363,7 @@ export default function ReviewsFeature() {
                   placeholder="Write the customer review comment..."
                   value={formComment}
                   onChange={(e) => setFormComment(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                 />
               </div>
 
@@ -378,7 +377,7 @@ export default function ReviewsFeature() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shadow-lg shadow-orange-600/20"
+                  className="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shadow-lg shadow-blue-600/20"
                 >
                   Save Review
                 </button>
@@ -390,7 +389,7 @@ export default function ReviewsFeature() {
 
       {/* --- EDIT REVIEW MODAL --- */}
       {isEditModalOpen && selectedReview && (
-        <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <div>
@@ -407,7 +406,7 @@ export default function ReviewsFeature() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                 />
               </div>
 
@@ -434,7 +433,7 @@ export default function ReviewsFeature() {
                   rows={3}
                   value={formComment}
                   onChange={(e) => setFormComment(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                 />
               </div>
 
@@ -443,7 +442,7 @@ export default function ReviewsFeature() {
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 cursor-pointer"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 cursor-pointer"
                 >
                   <option value="Approved">Approved</option>
                   <option value="Pending">Pending Audit</option>
@@ -461,7 +460,7 @@ export default function ReviewsFeature() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shadow-lg shadow-orange-600/20"
+                  className="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shadow-lg shadow-blue-600/20"
                 >
                   Update Review
                 </button>

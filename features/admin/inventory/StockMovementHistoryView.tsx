@@ -90,26 +90,32 @@ export default function StockMovementHistoryView() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-            Stock Movement History
-          </h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
-            Complete audit ledger of Stock In receipts, POS sales, and stock adjustments
-          </p>
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <History className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Stock Movement History
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Complete audit ledger of Stock In receipts, POS sales, and stock adjustments
+            </p>
+          </div>
         </div>
         <button
           onClick={handleExport}
-          className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
         >
-          <Download className="h-4 w-4 text-zinc-500" />
+          <Download className="h-4 w-4" />
           Export Ledger CSV
         </button>
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="wms-card grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
@@ -120,7 +126,7 @@ export default function StockMovementHistoryView() {
               setPage(1);
             }}
             placeholder="Search TXN ID, product, SKU, or reference..."
-            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 focus:border-orange-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 focus:border-blue-500 focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -131,7 +137,7 @@ export default function StockMovementHistoryView() {
             setPage(1);
           }}
           aria-label="Transaction type filter"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           {TYPE_OPTIONS.map((t) => (
             <option key={t} value={t}>
@@ -148,7 +154,7 @@ export default function StockMovementHistoryView() {
             setPage(1);
           }}
           aria-label="From date"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         />
 
         <input
@@ -159,7 +165,7 @@ export default function StockMovementHistoryView() {
             setPage(1);
           }}
           aria-label="To date"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         />
       </div>
 
@@ -169,6 +175,7 @@ export default function StockMovementHistoryView() {
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-zinc-200 bg-zinc-50 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               <tr>
+                <th className="w-16 text-center">Sr. No</th>
                 <th className="px-3 py-3">TXN &amp; Date</th>
                 <th className="px-3 py-3">Product</th>
                 <th className="px-3 py-3">Type</th>
@@ -182,14 +189,15 @@ export default function StockMovementHistoryView() {
             <tbody className="divide-y divide-zinc-100">
               {paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-12 text-center text-sm text-zinc-500">
+                  <td colSpan={9} className="px-6 py-12 text-center text-sm text-zinc-500">
                     <History className="mx-auto mb-2 h-8 w-8 text-zinc-300" />
                     No stock transactions found for these filters.
                   </td>
                 </tr>
               ) : (
-                paginated.map((m) => (
+                paginated.map((m, idx) => (
                   <tr key={m.id} className="hover:bg-zinc-50/80">
+                    <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                     <td className="px-3 py-3">
                       <div className="font-mono text-xs font-semibold text-zinc-900">{m.txnId}</div>
                       <div className="text-[11px] text-zinc-400">

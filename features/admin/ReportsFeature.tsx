@@ -275,93 +275,94 @@ export default function ReportsFeature() {
       
       {/* Toast Alert */}
       {alertMsg && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-white text-slate-900 px-6 py-3 rounded-full shadow-2xl border border-orange-500 font-semibold text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-orange-600" />
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-white text-slate-900 px-6 py-3 rounded-full shadow-2xl border border-blue-500 font-semibold text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-blue-600" />
           <span>{alertMsg}</span>
         </div>
       )}
-
-      {/* Sync Header Bar */}
-      <div className="flex justify-between items-center bg-white border border-slate-200 p-4 rounded-2xl">
-        <div className="flex items-center gap-2">
-          <Receipt className="w-5 h-5 text-orange-500" />
-          <span className="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">Reports & Finance Studio</span>
-        </div>
-        <button
-          onClick={loadAllReportsAndExpenses}
-          disabled={isLoadingReports}
-          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer border border-slate-200"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-orange-500' : ''}`} />
-          <span>Sync All APIs</span>
-        </button>
-      </div>
 
       {/* ----------------------------------------------------
           1. SALES PERFORMANCE REPORT (DEFAULT)
          ---------------------------------------------------- */}
       {!isOrdersAuditView && !isInventoryConsumptionView && !isExpenseBreakdownView && !isGstLedgerView && !isExpenseLedgerView && !isExpenseCategoriesView && !isPaymentsView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Sales Performance Reports</h2>
-            <p className="text-slate-500 text-xs mt-1">Gross revenues, tax collections, discounts and net sales metrics</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <TrendingUp className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Sales Performance Reports</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Gross revenues, tax collections, discounts and net sales metrics</p>
+              </div>
+            </div>
+            <button
+              onClick={loadAllReportsAndExpenses}
+              disabled={isLoadingReports}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-[#2563EB]' : ''}`} />
+              <span>Sync All APIs</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="p-2.5 bg-orange-600/10 text-orange-500 rounded-xl inline-block"><TrendingUp className="w-5 h-5" /></span>
-                <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">Gross Sales</span>
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Total Sales</p>
-              <p className="text-2xl font-black font-mono text-slate-900">₹{(salesReport?.totalSales ?? grossSales).toLocaleString()}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <TrendingUp className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Sales</div>
+              <div className="text-white text-2xl font-extrabold leading-tight mt-1.5">₹{(salesReport?.totalSales ?? grossSales).toLocaleString()}</div>
+              <div className="text-white/90 text-xs mt-1.5 font-medium">Gross sales volume</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="p-2.5 bg-emerald-600/10 text-emerald-500 rounded-xl inline-block"><Sparkles className="w-5 h-5" /></span>
-                <span className="text-[10px] font-mono font-bold text-emerald-500 uppercase">Net Revenue</span>
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Net Sales</p>
-              <p className="text-2xl font-black font-mono text-emerald-600">₹{(salesReport?.netSales ?? (grossSales - totalTaxAmount)).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Sparkles className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Net Sales</div>
+              <div className="text-white text-2xl font-extrabold leading-tight mt-1.5">₹{(salesReport?.netSales ?? (grossSales - totalTaxAmount)).toLocaleString()}</div>
+              <div className="text-white/90 text-xs mt-1.5 font-medium">Net realized revenue</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="p-2.5 bg-indigo-600/10 text-indigo-500 rounded-xl inline-block"><Receipt className="w-5 h-5" /></span>
-                <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase">Tax</span>
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Total Tax Collected</p>
-              <p className="text-2xl font-black font-mono text-slate-900">₹{(salesReport?.totalTax ?? totalTaxAmount).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-violet p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Receipt className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Tax Collected</div>
+              <div className="text-white text-2xl font-extrabold leading-tight mt-1.5">₹{(salesReport?.totalTax ?? totalTaxAmount).toLocaleString()}</div>
+              <div className="text-white/90 text-xs mt-1.5 font-medium">GST &amp; state tax</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="p-2.5 bg-amber-600/10 text-amber-500 rounded-xl inline-block"><ShoppingBag className="w-5 h-5" /></span>
-                <span className="text-[10px] font-mono font-bold text-amber-700 uppercase">Volume</span>
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">Total Orders</p>
-              <p className="text-2xl font-black font-mono text-slate-900">{salesReport?.totalOrders ?? orders.length}</p>
+            <div className="dms-kpi-card dms-kpi-amber p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <ShoppingBag className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Orders</div>
+              <div className="text-white text-2xl font-extrabold leading-tight mt-1.5">{salesReport?.totalOrders ?? orders.length}</div>
+              <div className="text-white/90 text-xs mt-1.5 font-medium">Processed order volume</div>
             </div>
           </div>
 
           {/* Detailed Sales Summary Matrix */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono">Revenue Breakdown Summary</h3>
-            <div className="divide-y divide-slate-200 font-mono text-xs text-slate-700">
+          <div className="wms-card">
+            <div className="wms-card-header">
+              <h3 className="text-sm font-bold text-[#0F172A]">Revenue Breakdown Summary</h3>
+            </div>
+            <div className="p-5 divide-y divide-slate-100 text-xs text-slate-700">
               <div className="py-3 flex justify-between items-center">
-                <span className="text-slate-500">Gross Sales Revenue:</span>
+                <span className="text-slate-500 font-medium">Gross Sales Revenue:</span>
                 <span className="font-bold text-slate-900 text-sm">₹{(salesReport?.totalSales ?? grossSales).toLocaleString()}</span>
               </div>
               <div className="py-3 flex justify-between items-center">
-                <span className="text-slate-500">Total Tax Collected (GST):</span>
+                <span className="text-slate-500 font-medium">Total Tax Collected (GST):</span>
                 <span className="font-bold text-amber-700">₹{(salesReport?.totalTax ?? totalTaxAmount).toLocaleString()}</span>
               </div>
               <div className="py-3 flex justify-between items-center">
-                <span className="text-slate-500">Discounts Offered:</span>
-                <span className="font-bold text-red-600">₹{(salesReport?.totalDiscount ?? 0).toLocaleString()}</span>
+                <span className="text-slate-500 font-medium">Discounts Offered:</span>
+                <span className="font-bold text-rose-600">₹{(salesReport?.totalDiscount ?? 0).toLocaleString()}</span>
               </div>
-              <div className="py-3 flex justify-between items-center text-emerald-600 font-bold text-base pt-4">
+              <div className="py-3 flex justify-between items-center text-emerald-600 font-extrabold text-base pt-4">
                 <span>Net Sales Realized:</span>
                 <span>₹{(salesReport?.netSales ?? (grossSales - totalTaxAmount)).toLocaleString()}</span>
               </div>
@@ -374,44 +375,59 @@ export default function ReportsFeature() {
           2. DAILY ORDERS AUDIT VIEW
          ---------------------------------------------------- */}
       {isOrdersAuditView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Daily Orders Audit</h2>
-            <p className="text-slate-500 text-xs mt-1">Live breakdown of order states from placed to completed and cancelled</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <ShoppingBag className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Daily Orders Audit</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Live breakdown of order states from placed to completed and cancelled</p>
+              </div>
+            </div>
+            <button
+              onClick={loadAllReportsAndExpenses}
+              disabled={isLoadingReports}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-[#2563EB]' : ''}`} />
+              <span>Sync All APIs</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-slate-500 uppercase">Total Orders</p>
-              <p className="text-2xl font-black text-slate-900">{orderReport?.totalOrders ?? orders.length}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-dark p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Total Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.totalOrders ?? orders.length}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-blue-600 uppercase">Placed Orders</p>
-              <p className="text-2xl font-black text-blue-600">{orderReport?.placedOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Placed Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.placedOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-indigo-400 uppercase">Accepted Orders</p>
-              <p className="text-2xl font-black text-indigo-400">{orderReport?.acceptedOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-violet p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Accepted Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.acceptedOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-amber-700 uppercase">Preparing Orders</p>
-              <p className="text-2xl font-black text-amber-700">{orderReport?.preparingOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-amber p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Preparing Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.preparingOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-emerald-600 uppercase">Ready Orders</p>
-              <p className="text-2xl font-black text-emerald-600">{orderReport?.readyOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-cyan p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Ready Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.readyOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-teal-400 uppercase">Served Orders</p>
-              <p className="text-2xl font-black text-teal-400">{orderReport?.servedOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Served Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.servedOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-green-400 uppercase">Completed Orders</p>
-              <p className="text-2xl font-black text-green-400">{orderReport?.completedOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Completed Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.completedOrders ?? 0}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-red-600 uppercase">Cancelled Orders</p>
-              <p className="text-2xl font-black text-red-600">{orderReport?.cancelledOrders ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-red p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Cancelled Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{orderReport?.cancelledOrders ?? 0}</div>
             </div>
           </div>
         </div>
@@ -421,76 +437,87 @@ export default function ReportsFeature() {
           3. INVENTORY CONSUMPTION VIEW
          ---------------------------------------------------- */}
       {isInventoryConsumptionView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Inventory Valuation &amp; Stock Audit</h2>
-            <p className="text-slate-500 text-xs mt-1">Stock values, total SKUs, and low-stock reorder alerts</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Boxes className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Inventory Valuation &amp; Stock Audit</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Stock values, total SKUs, and low-stock reorder alerts</p>
+              </div>
+            </div>
+            <button
+              onClick={loadAllReportsAndExpenses}
+              disabled={isLoadingReports}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-[#2563EB]' : ''}`} />
+              <span>Sync All APIs</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-mono uppercase text-slate-500 font-bold">Total Stock SKUs</p>
-                <p className="text-2xl font-black font-mono text-slate-900 mt-1">{inventoryReport?.totalIngredients ?? 0}</p>
-              </div>
-              <div className="p-3 bg-blue-500/10 text-blue-600 rounded-xl">
-                <Boxes className="w-6 h-6" />
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Boxes className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Stock SKUs</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{inventoryReport?.totalIngredients ?? 0}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-mono uppercase text-slate-500 font-bold">Low Stock Count</p>
-                <p className="text-2xl font-black font-mono text-red-600 mt-1">{inventoryReport?.lowStockCount ?? 0}</p>
-              </div>
-              <div className="p-3 bg-red-500/10 text-red-600 rounded-xl">
-                <AlertTriangle className="w-6 h-6" />
-              </div>
+            <div className="dms-kpi-card dms-kpi-red p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <AlertTriangle className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Low Stock Count</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{inventoryReport?.lowStockCount ?? 0}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-mono uppercase text-slate-500 font-bold">Total Stock Value</p>
-                <p className="text-2xl font-black font-mono text-emerald-600 mt-1">₹{(inventoryReport?.totalStockValue ?? 0).toLocaleString()}</p>
-              </div>
-              <div className="p-3 bg-emerald-500/10 text-emerald-600 rounded-xl">
-                <Wallet className="w-6 h-6" />
-              </div>
+            <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Wallet className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Stock Value</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">₹{(inventoryReport?.totalStockValue ?? 0).toLocaleString()}</div>
             </div>
           </div>
 
           {/* Low Stock Items List */}
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono">Low Stock SKUs List</h3>
-              <span className="px-2.5 py-1 bg-red-500/10 text-red-600 border border-red-500/20 text-[10px] font-bold font-mono rounded-full">
+          <div className="wms-card">
+            <div className="wms-card-header flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#0F172A]">Low Stock SKUs List</h3>
+              <span className="px-2.5 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold rounded-full">
                 {inventoryReport?.lowStockItems?.length || 0} Critical Items
               </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs font-mono">
-                <thead className="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead>
                   <tr>
-                    <th className="p-3">SKU Code</th>
-                    <th className="p-3">Stock Item</th>
-                    <th className="p-3">Current / Min</th>
-                    <th className="p-3">Unit</th>
-                    <th className="p-3">Price (₹)</th>
-                    <th className="p-3 text-right">Status</th>
+                    <th className="w-16 text-center">Sr. No</th>
+                    <th>SKU Code</th>
+                    <th>Stock Item</th>
+                    <th>Current / Min</th>
+                    <th>Unit</th>
+                    <th>Price (₹)</th>
+                    <th className="text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-slate-700">
+                <tbody>
                   {inventoryReport?.lowStockItems && inventoryReport.lowStockItems.length > 0 ? (
-                    inventoryReport.lowStockItems.map((item) => (
-                      <tr key={item.id} className="hover:bg-slate-100">
-                        <td className="p-3 text-slate-500">{item.ingredientCode}</td>
-                        <td className="p-3 font-sans font-bold text-slate-900">{item.ingredientName}</td>
-                        <td className="p-3 text-red-600 font-bold">{item.currentStock} / {item.minimumStock}</td>
-                        <td className="p-3 text-slate-500">{item.unit}</td>
-                        <td className="p-3 text-emerald-600">₹{item.purchasePrice}</td>
-                        <td className="p-3 text-right">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${item.isActive ? 'bg-amber-500/10 text-amber-700' : 'bg-red-500/10 text-red-600'}`}>
+                    inventoryReport.lowStockItems.map((item, idx) => (
+                      <tr key={item.id}>
+                        <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
+                        <td className="text-slate-500 font-semibold">{item.ingredientCode}</td>
+                        <td className="font-bold text-slate-900">{item.ingredientName}</td>
+                        <td className="text-rose-600 font-bold">{item.currentStock} / {item.minimumStock}</td>
+                        <td className="text-slate-500">{item.unit}</td>
+                        <td className="text-emerald-600 font-semibold">₹{item.purchasePrice}</td>
+                        <td className="text-right">
+                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${item.isActive ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`}>
                             {item.isActive ? 'LOW STOCK' : 'OUT OF STOCK'}
                           </span>
                         </td>
@@ -498,7 +525,7 @@ export default function ReportsFeature() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={6} className="p-6 text-center text-slate-500 italic">
+                      <td colSpan={7} className="p-6 text-center text-slate-500 italic">
                         No low stock items reported.
                       </td>
                     </tr>
@@ -514,58 +541,71 @@ export default function ReportsFeature() {
           4. EXPENSE BREAKDOWN VIEW (/admin/reports/expenses)
          ---------------------------------------------------- */}
       {isExpenseBreakdownView && (
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Expense Breakdown Analytics</h2>
-              <p className="text-slate-500 text-xs">Operations costs classified across categories via API endpoints</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Wallet className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Expense Breakdown Analytics</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Operations costs classified across categories via API endpoints</p>
+              </div>
             </div>
-            <button 
-              onClick={openAddExpenseModal}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" /> Add Expense
-            </button>
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={openAddExpenseModal}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+              >
+                <Plus className="w-4 h-4" /> Add Expense
+              </button>
+              <button
+                onClick={loadAllReportsAndExpenses}
+                disabled={isLoadingReports}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold cursor-pointer transition-all"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin' : ''}`} />
+                <span>Sync</span>
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-mono uppercase text-slate-500 font-bold">Total Expenses Value</p>
-                <p className="text-2xl font-black font-mono text-red-500 mt-1">₹{calcTotalExpenses.toLocaleString()}</p>
-              </div>
-              <div className="p-3 bg-red-500/10 text-red-600 rounded-xl">
-                <Wallet className="w-6 h-6" />
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-red p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Wallet className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Expenses Value</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">₹{calcTotalExpenses.toLocaleString()}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl flex items-center justify-between">
-              <div>
-                <p className="text-[10px] font-mono uppercase text-slate-500 font-bold">Total Expenses Count</p>
-                <p className="text-2xl font-black font-mono text-slate-900 mt-1">{expenseReport?.totalCount ?? apiExpenses.length}</p>
-              </div>
-              <div className="p-3 bg-amber-500/10 text-amber-700 rounded-xl">
-                <Receipt className="w-6 h-6" />
-              </div>
+            <div className="dms-kpi-card dms-kpi-amber p-4.5">
+              <span className="absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-[11px] bg-white/18 border border-white/28 grid place-items-center text-white">
+                <Receipt className="w-4 h-4" />
+              </span>
+              <div className="pr-10 text-white/88 text-[0.7rem] font-bold tracking-[0.04em] uppercase">Total Expenses Count</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{expenseReport?.totalCount ?? apiExpenses.length}</div>
             </div>
           </div>
 
           {/* Category Spreads */}
-          <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 font-mono uppercase tracking-wider">Expense Report by Category</h3>
-            <div className="space-y-3 font-mono text-xs">
+          <div className="wms-card">
+            <div className="wms-card-header">
+              <h3 className="text-sm font-bold text-[#0F172A]">Expense Report by Category</h3>
+            </div>
+            <div className="p-5 space-y-3.5 text-xs">
               {expenseReport?.byCategory && expenseReport.byCategory.length > 0 ? (
                 expenseReport.byCategory.map((catSummary) => {
                   const catName = getCategoryNameById(catSummary.expenseCategoryId);
                   const pct = calcTotalExpenses > 0 ? Math.round((catSummary.totalAmount / calcTotalExpenses) * 100) : 0;
                   return (
-                    <div key={catSummary.expenseCategoryId} className="space-y-1">
+                    <div key={catSummary.expenseCategoryId} className="space-y-1.5">
                       <div className="flex justify-between text-slate-700">
-                        <span className="font-sans font-bold text-slate-900">{catName} (ID: {catSummary.expenseCategoryId})</span>
-                        <span>₹{catSummary.totalAmount.toLocaleString()} ({catSummary.count} item{catSummary.count > 1 ? 's' : ''}, {pct}%)</span>
+                        <span className="font-bold text-slate-900">{catName} (ID: {catSummary.expenseCategoryId})</span>
+                        <span className="font-semibold">₹{catSummary.totalAmount.toLocaleString()} ({catSummary.count} item{catSummary.count > 1 ? 's' : ''}, {pct}%)</span>
                       </div>
-                      <div className="h-2 bg-slate-50 rounded-full overflow-hidden">
-                        <div className="h-full bg-orange-500" style={{ width: `${pct}%` }} />
+                      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="h-full bg-[#2563EB] rounded-full" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -576,13 +616,13 @@ export default function ReportsFeature() {
                   const sum = catExps.reduce((acc, e) => acc + (e.amount || 0), 0);
                   const pct = calcTotalExpenses > 0 ? Math.round((sum / calcTotalExpenses) * 100) : 0;
                   return (
-                    <div key={cat.id} className="space-y-1">
+                    <div key={cat.id} className="space-y-1.5">
                       <div className="flex justify-between text-slate-700">
-                        <span className="font-sans font-bold text-slate-900">{cat.categoryName}</span>
-                        <span>₹{sum.toLocaleString()} ({catExps.length} items, {pct}%)</span>
+                        <span className="font-bold text-slate-900">{cat.categoryName}</span>
+                        <span className="font-semibold">₹{sum.toLocaleString()} ({catExps.length} items, {pct}%)</span>
                       </div>
-                      <div className="h-2 bg-slate-50 rounded-full overflow-hidden">
-                        <div className="h-full bg-orange-500" style={{ width: `${pct}%` }} />
+                      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="h-full bg-[#2563EB] rounded-full" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -599,43 +639,60 @@ export default function ReportsFeature() {
           5. GST & TAXES LEDGER VIEW
          ---------------------------------------------------- */}
       {isGstLedgerView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">GST &amp; Taxes Ledger</h2>
-            <p className="text-slate-500 text-xs mt-1">CGST and SGST collections and taxable total sales</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Receipt className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">GST &amp; Taxes Ledger</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">CGST and SGST collections and taxable total sales</p>
+              </div>
+            </div>
+            <button
+              onClick={loadAllReportsAndExpenses}
+              disabled={isLoadingReports}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-[#2563EB]' : ''}`} />
+              <span>Sync All APIs</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 font-mono text-xs">
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-slate-500 uppercase">Total Orders</p>
-              <p className="text-2xl font-black text-slate-900">{gstReport?.totalOrders ?? orders.length}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-dark p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Total Orders</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{gstReport?.totalOrders ?? orders.length}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-blue-600 uppercase">Taxable Sales Amount</p>
-              <p className="text-2xl font-black text-blue-600">₹{(gstReport?.totalTaxableAmount ?? subtotalSales).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Taxable Sales Amount</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">₹{(gstReport?.totalTaxableAmount ?? subtotalSales).toLocaleString()}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-amber-700 uppercase">Total Tax Collected</p>
-              <p className="text-2xl font-black text-amber-700">₹{(gstReport?.totalTaxCollected ?? totalTaxAmount).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-amber p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Total Tax Collected</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">₹{(gstReport?.totalTaxCollected ?? totalTaxAmount).toLocaleString()}</div>
             </div>
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-emerald-600 uppercase">Grand Total</p>
-              <p className="text-2xl font-black text-emerald-600">₹{(gstReport?.grandTotal ?? grossSales).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Grand Total</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">₹{(gstReport?.grandTotal ?? grossSales).toLocaleString()}</div>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden p-6 space-y-4">
-            <p className="text-xs font-mono uppercase text-slate-500 font-bold">Standard State Tax Split (5% GST)</p>
-            <div className="space-y-3 font-mono text-xs text-slate-700 border-t border-slate-200 pt-4">
+          <div className="wms-card">
+            <div className="wms-card-header">
+              <p className="text-sm font-bold text-[#0F172A]">Standard State Tax Split (5% GST)</p>
+            </div>
+            <div className="p-5 space-y-3 text-xs text-slate-700">
               <div className="flex justify-between">
-                <span>CGST Collected (2.5%):</span> 
+                <span className="font-medium text-slate-500">CGST Collected (2.5%):</span> 
                 <span className="font-bold text-slate-900">₹{((gstReport?.totalTaxCollected ?? totalTaxAmount) / 2).toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span>SGST Collected (2.5%):</span> 
+                <span className="font-medium text-slate-500">SGST Collected (2.5%):</span> 
                 <span className="font-bold text-slate-900">₹{((gstReport?.totalTaxCollected ?? totalTaxAmount) / 2).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-orange-600 font-bold text-sm pt-2 border-t border-slate-200">
+              <div className="flex justify-between text-[#2563EB] font-extrabold text-sm pt-3 border-t border-slate-100">
                 <span>Total Tax Collected:</span>
                 <span>₹{(gstReport?.totalTaxCollected ?? totalTaxAmount).toLocaleString()}</span>
               </div>
@@ -648,56 +705,73 @@ export default function ReportsFeature() {
           6. EXPENSE LEDGER BOOK VIEW (/admin/finance/expenses)
          ---------------------------------------------------- */}
       {isExpenseLedgerView && (
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Expense Ledger Book</h2>
-              <p className="text-slate-500 text-xs">Registry of direct payments, supplier invoices and out-of-pocket payouts</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Receipt className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Expense Ledger Book</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Registry of direct payments, supplier invoices and out-of-pocket payouts</p>
+              </div>
             </div>
-            <button 
-              onClick={openAddExpenseModal}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" /> Add Ledger Expense
-            </button>
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={openAddExpenseModal}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+              >
+                <Plus className="w-4 h-4" /> Add Ledger Expense
+              </button>
+              <button
+                onClick={loadAllReportsAndExpenses}
+                disabled={isLoadingReports}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold cursor-pointer transition-all"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin' : ''}`} />
+                <span>Sync</span>
+              </button>
+            </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="wms-card">
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
-                    <th className="p-4">ID</th>
-                    <th className="p-4">Description</th>
-                    <th className="p-4">Category</th>
-                    <th className="p-4 font-mono">Method</th>
-                    <th className="p-4 font-mono">Date</th>
-                    <th className="p-4 text-right">Amount</th>
-                    <th className="p-4 text-center">Actions</th>
+                  <tr>
+                    <th className="w-16 text-center">Sr. No</th>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Method</th>
+                    <th>Date</th>
+                    <th className="text-right">Amount</th>
+                    <th className="text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs font-mono">
+                <tbody className="text-xs">
                   {apiExpenses.length > 0 ? (
-                    apiExpenses.map((exp) => (
-                      <tr key={exp.id} className="hover:bg-slate-100 transition-all text-slate-700">
-                        <td className="p-4 text-slate-500">#{exp.id}</td>
-                        <td className="p-4 font-sans font-bold text-slate-900">{exp.description}</td>
-                        <td className="p-4 font-sans">{getCategoryNameById(exp.expenseCategoryId)}</td>
-                        <td className="p-4">{exp.paymentMethod}</td>
-                        <td className="p-4 text-slate-500">{exp.expenseDate ? new Date(exp.expenseDate).toLocaleDateString() : 'N/A'}</td>
-                        <td className="p-4 text-right text-red-600 font-bold">-₹{exp.amount}</td>
-                        <td className="p-4 text-center">
-                          <div className="flex justify-center gap-2">
+                    apiExpenses.map((exp, idx) => (
+                      <tr key={exp.id} className="text-slate-700">
+                        <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
+                        <td className="text-slate-500 font-semibold">#{exp.id}</td>
+                        <td className="font-bold text-slate-900">{exp.description}</td>
+                        <td>{getCategoryNameById(exp.expenseCategoryId)}</td>
+                        <td>{exp.paymentMethod}</td>
+                        <td className="text-slate-500">{exp.expenseDate ? new Date(exp.expenseDate).toLocaleDateString() : 'N/A'}</td>
+                        <td className="text-right text-rose-600 font-bold">-₹{exp.amount}</td>
+                        <td className="text-center">
+                          <div className="flex justify-center gap-1.5">
                             <button
                               onClick={() => openEditExpenseModal(exp)}
-                              className="p-1.5 bg-slate-100 hover:bg-slate-200 text-blue-600 rounded-lg transition-all cursor-pointer border border-slate-200"
+                              className="p-1.5 bg-blue-50 hover:bg-[#2563EB] text-[#1D4ED8] hover:text-white rounded-lg transition-colors cursor-pointer border border-blue-200"
                               title="Edit Expense"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteExpense(exp.id)}
-                              className="p-1.5 bg-slate-100 hover:bg-red-50 text-red-600 rounded-lg transition-all cursor-pointer border border-slate-200"
+                              className="p-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg transition-colors cursor-pointer border border-rose-200"
                               title="Delete Expense"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -708,7 +782,7 @@ export default function ReportsFeature() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={7} className="p-8 text-center text-slate-500 font-mono">
+                      <td colSpan={8} className="p-8 text-center text-slate-500">
                         No API expenses logged. Click &quot;Add Ledger Expense&quot; to create one.
                       </td>
                     </tr>
@@ -724,62 +798,69 @@ export default function ReportsFeature() {
           7. EXPENSE CATEGORIES SUMMARY VIEW (/admin/finance/expense-categories)
          ---------------------------------------------------- */}
       {isExpenseCategoriesView && (
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Expense Categories Management</h2>
-              <p className="text-slate-500 text-xs">Manage expense cost centers dynamically via API</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Tag className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Expense Categories Management</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Manage expense cost centers dynamically via API</p>
+              </div>
             </div>
             <button 
               onClick={openAddCategoryModal}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <FolderPlus className="w-4 h-4" /> Add Expense Category
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {apiCategories.map((cat) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {apiCategories.map((cat, idx) => {
               const matchedExps = apiExpenses.filter(e => e.expenseCategoryId === cat.id);
               const sum = matchedExps.reduce((s, e) => s + (e.amount || 0), 0);
+              const sqTones = ['sq-blue', 'sq-emerald', 'sq-indigo', 'sq-amber', 'sq-cyan'];
 
               return (
-                <div key={cat.id} className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-start">
-                      <span className="p-2.5 bg-orange-600/10 text-orange-500 rounded-xl">
-                        <Tag className="w-5 h-5" />
+                <div key={cat.id} className="wms-card flex flex-col justify-between hover:-translate-y-0.5 transition-all">
+                  <div className="wms-card-header flex justify-between items-center gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className={`wts-sq ${sqTones[idx % sqTones.length]}`}>
+                        <Tag className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] font-mono bg-slate-50 text-slate-500 border border-slate-200 px-2.5 py-0.5 rounded uppercase font-bold">
-                        ID #{cat.id}
-                      </span>
+                      <h3 className="font-bold text-[#0F172A] text-sm truncate">{cat.categoryName}</h3>
                     </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base">{cat.categoryName}</h3>
-                      <p className="text-xs text-slate-500 mt-1">{cat.description || 'No description provided.'}</p>
-                    </div>
+                    <span className="text-[10px] bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full uppercase font-bold shrink-0">
+                      ID #{cat.id}
+                    </span>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
-                    <div>
-                      <p className="text-[10px] font-mono uppercase text-slate-500">Total Spent</p>
-                      <p className="text-lg font-mono font-black text-red-600">₹{sum.toLocaleString()}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => openEditCategoryModal(cat)}
-                        className="p-1.5 bg-slate-100 hover:bg-slate-200 text-blue-600 rounded-lg transition-all cursor-pointer border border-slate-200"
-                        title="Edit Category"
-                      >
-                        <Edit2 className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteCategory(cat.id)}
-                        className="p-1.5 bg-slate-100 hover:bg-red-50 text-red-600 rounded-lg transition-all cursor-pointer border border-slate-200"
-                        title="Delete Category"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                  <div className="p-5 space-y-4">
+                    <p className="text-xs text-slate-500">{cat.description || 'No description provided.'}</p>
+
+                    <div className="pt-3 border-t border-slate-100 flex justify-between items-center">
+                      <div>
+                        <p className="text-[10px] uppercase font-bold text-slate-500">Total Spent</p>
+                        <p className="text-lg font-extrabold text-rose-600">₹{sum.toLocaleString()}</p>
+                      </div>
+                      <div className="flex gap-1.5">
+                        <button
+                          onClick={() => openEditCategoryModal(cat)}
+                          className="p-1.5 bg-blue-50 hover:bg-[#2563EB] text-[#1D4ED8] hover:text-white rounded-lg transition-colors cursor-pointer border border-blue-200"
+                          title="Edit Category"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteCategory(cat.id)}
+                          className="p-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg transition-colors cursor-pointer border border-rose-200"
+                          title="Delete Category"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -787,7 +868,7 @@ export default function ReportsFeature() {
             })}
 
             {apiCategories.length === 0 && (
-              <div className="col-span-full p-8 text-center text-slate-500 bg-white border border-slate-200 rounded-2xl">
+              <div className="col-span-full p-8 text-center text-slate-500 wms-card">
                 No expense categories found. Click &quot;Add Expense Category&quot; to create one.
               </div>
             )}
@@ -799,43 +880,61 @@ export default function ReportsFeature() {
           8. PAYMENT TRANSACTIONS VIEW
          ---------------------------------------------------- */}
       {isPaymentsView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Payment Transaction Audit</h2>
-            <p className="text-slate-500 text-xs mt-1">Payment gateway counts, successful settlements, and refunded values</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Wallet className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Payment Transaction Audit</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Payment gateway counts, successful settlements, and refunded values</p>
+              </div>
+            </div>
+            <button
+              onClick={loadAllReportsAndExpenses}
+              disabled={isLoadingReports}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin text-[#2563EB]' : ''}`} />
+              <span>Sync All APIs</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-slate-500 uppercase">Total Payments</p>
-              <p className="text-2xl font-black text-slate-900">{paymentReport?.totalPayments ?? orders.length}</p>
-              <p className="text-[10px] font-bold text-slate-500">₹{(paymentReport?.totalAmount ?? grossSales).toLocaleString()}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="dms-kpi-card dms-kpi-blue p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Total Payments</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{paymentReport?.totalPayments ?? orders.length}</div>
+              <div className="text-white/90 text-xs font-semibold mt-1">₹{(paymentReport?.totalAmount ?? grossSales).toLocaleString()}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-emerald-600 uppercase">Success Count</p>
-              <p className="text-2xl font-black text-emerald-600">{paymentReport?.successCount ?? 0}</p>
-              <p className="text-[10px] font-bold text-emerald-500">₹{(paymentReport?.successAmount ?? 0).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-emerald p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Success Count</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{paymentReport?.successCount ?? 0}</div>
+              <div className="text-white/90 text-xs font-semibold mt-1">₹{(paymentReport?.successAmount ?? 0).toLocaleString()}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-red-600 uppercase">Failed Count</p>
-              <p className="text-2xl font-black text-red-600">{paymentReport?.failedCount ?? 0}</p>
+            <div className="dms-kpi-card dms-kpi-red p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Failed Count</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{paymentReport?.failedCount ?? 0}</div>
             </div>
 
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl space-y-1">
-              <p className="text-[10px] font-bold text-amber-700 uppercase">Refunded Count</p>
-              <p className="text-2xl font-black text-amber-700">{paymentReport?.refundedCount ?? 0}</p>
-              <p className="text-[10px] font-bold text-amber-500">₹{(paymentReport?.refundedAmount ?? 0).toLocaleString()}</p>
+            <div className="dms-kpi-card dms-kpi-amber p-4.5">
+              <div className="text-white/85 text-[0.7rem] font-bold uppercase tracking-[0.04em]">Refunded Count</div>
+              <div className="text-white text-2xl font-extrabold mt-1.5">{paymentReport?.refundedCount ?? 0}</div>
+              <div className="text-white/90 text-xs font-semibold mt-1">₹{(paymentReport?.refundedAmount ?? 0).toLocaleString()}</div>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden p-6 space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider">Settlement Logs Overview</h3>
+          <div className="wms-card">
+            <div className="wms-card-header">
+              <h3 className="text-sm font-bold text-[#0F172A]">Settlement Logs Overview</h3>
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left font-mono text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-3">Order Code</th>
                     <th className="p-3">Customer</th>
                     <th className="p-3">Mode</th>
@@ -846,6 +945,7 @@ export default function ReportsFeature() {
                 <tbody className="divide-y divide-slate-200 text-slate-700">
                   {orders.map((ord, idx) => (
                     <tr key={idx} className="hover:bg-slate-100">
+                      <td className="text-center font-semibold text-slate-500 font-sans">{idx + 1}</td>
                       <td className="p-3 font-bold text-slate-900">{ord.id}</td>
                       <td className="p-3 font-sans font-bold">{ord.customerName}</td>
                       <td className="p-3">{ord.paymentMode}</td>
@@ -859,7 +959,7 @@ export default function ReportsFeature() {
                   ))}
                   {orders.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="p-6 text-center text-slate-500 font-mono">
+                      <td colSpan={6} className="p-6 text-center text-slate-500 font-mono">
                         No active settlement logs found.
                       </td>
                     </tr>
@@ -875,13 +975,13 @@ export default function ReportsFeature() {
           EXPENSE MODAL (CREATE / EDIT)
          ---------------------------------------------------- */}
       {isExpenseModalOpen && (
-        <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 space-y-4 animate-scale-up">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 animate-scale-up">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="font-display font-bold text-lg text-slate-900">
                 {editingExpenseId ? `Edit Expense #${editingExpenseId}` : 'Create New Expense'}
               </h3>
-              <button onClick={() => setIsExpenseModalOpen(false)} className="text-slate-500 hover:text-white">
+              <button onClick={() => setIsExpenseModalOpen(false)} className="text-slate-500 hover:text-slate-900 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -951,7 +1051,7 @@ export default function ReportsFeature() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   {editingExpenseId ? 'Save Changes' : 'Create Expense'}
                 </button>
@@ -965,13 +1065,13 @@ export default function ReportsFeature() {
           EXPENSE CATEGORY MODAL (CREATE / EDIT)
          ---------------------------------------------------- */}
       {isCategoryModalOpen && (
-        <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 space-y-4 animate-scale-up">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 animate-scale-up">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h3 className="font-display font-bold text-lg text-slate-900">
                 {editingCategoryId ? `Edit Category #${editingCategoryId}` : 'Add Expense Category'}
               </h3>
-              <button onClick={() => setIsCategoryModalOpen(false)} className="text-slate-500 hover:text-white">
+              <button onClick={() => setIsCategoryModalOpen(false)} className="text-slate-500 hover:text-slate-900 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1010,7 +1110,7 @@ export default function ReportsFeature() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   {editingCategoryId ? 'Save Changes' : 'Create Category'}
                 </button>

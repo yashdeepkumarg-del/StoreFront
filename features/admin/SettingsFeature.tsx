@@ -327,7 +327,7 @@ export default function SettingsFeature() {
       
       {/* ALERT NOTIFICATION */}
       {alertMsg && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-orange-600 text-white px-6 py-3 rounded-full shadow-2xl border border-orange-500 font-semibold text-sm flex items-center gap-2">
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-blue-600 text-white px-6 py-3 rounded-full shadow-2xl border border-blue-500 font-semibold text-sm flex items-center gap-2">
           <span>{alertMsg}</span>
         </div>
       )}
@@ -336,27 +336,28 @@ export default function SettingsFeature() {
           1. STORE PROFILE VIEW (/api/v1/settings)
          ---------------------------------------------------- */}
       {isRestaurantView && (
-        <form onSubmit={handleSaveGeneralSettings} className="bg-white border border-slate-200 rounded-2xl p-8 max-w-3xl space-y-8 shadow-xl">
-          <div className="flex justify-between items-start">
-            <div>
-              <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-orange-500" />
-                <h3 className="font-display font-bold text-xl text-slate-900">Store Corporate Profile</h3>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Settings className="w-6 h-6 text-white" />
               </div>
-              <p className="text-slate-500 text-xs mt-1">
-                Integrated with <code className="font-mono text-orange-600">/api/v1/settings</code> (GET &amp; PUT)
-              </p>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Store Corporate Profile</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure store name, contact details, currency, and branding</p>
+              </div>
             </div>
             {loading && (
-              <span className="flex items-center gap-1.5 text-xs font-mono text-orange-600">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/14 border border-white/30 text-xs font-semibold text-white">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> Syncing...
               </span>
             )}
           </div>
+          <form onSubmit={handleSaveGeneralSettings} className="wms-card p-6 sm:p-8 w-full space-y-6">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-slate-900">
             <div className="space-y-4">
-              <p className="text-xs font-mono uppercase tracking-wider text-orange-500 font-bold border-b border-slate-200 pb-2">
+              <p className="text-xs font-mono uppercase tracking-wider text-blue-500 font-bold border-b border-slate-200 pb-2">
                 Brand Specifications
               </p>
               <div className="space-y-3 text-xs">
@@ -366,7 +367,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.restaurantName || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, restaurantName: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                     required
                   />
                 </div>
@@ -376,7 +377,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.corporateTitle || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, corporateTitle: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div className="space-y-1">
@@ -385,7 +386,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.contactHotline || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, contactHotline: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div className="space-y-1">
@@ -394,14 +395,14 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.currencySymbol || '₹'}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, currencySymbol: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 font-mono"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 font-mono"
                   />
                 </div>
               </div>
             </div>
 
             <div className="space-y-4">
-              <p className="text-xs font-mono uppercase tracking-wider text-orange-500 font-bold border-b border-slate-200 pb-2">
+              <p className="text-xs font-mono uppercase tracking-wider text-blue-500 font-bold border-b border-slate-200 pb-2">
                 Corporate Registry &amp; Contact
               </p>
               <div className="space-y-3 text-xs">
@@ -411,7 +412,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.gstNumber || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, gstNumber: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 font-mono"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 font-mono"
                   />
                 </div>
                 <div className="space-y-1">
@@ -420,7 +421,7 @@ export default function SettingsFeature() {
                     type="email"
                     value={generalSettings.corporateEmail || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, corporateEmail: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div className="space-y-1">
@@ -429,7 +430,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.address || ''}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, address: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div className="space-y-1">
@@ -438,7 +439,7 @@ export default function SettingsFeature() {
                     type="text"
                     value={generalSettings.timeZone || 'Asia/Kolkata'}
                     onChange={(e) => setGeneralSettings({ ...generalSettings, timeZone: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 font-mono"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 font-mono"
                   />
                 </div>
               </div>
@@ -449,33 +450,34 @@ export default function SettingsFeature() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20 disabled:opacity-50"
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-blue-600/20 disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save &amp; Sync Profile Settings</span>
             </button>
           </div>
         </form>
+        </div>
       )}
 
       {/* ----------------------------------------------------
           2. BRANCH LOCATIONS VIEW (/api/v1/branches)
          ---------------------------------------------------- */}
       {isBranchView && (
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-orange-500" />
-                <h2 className="font-display text-2xl font-black text-slate-900">Branch Outlets Management</h2>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <MapPin className="w-6 h-6 text-white" />
               </div>
-              <p className="text-slate-500 text-xs mt-1">
-                Integrated with <code className="font-mono text-orange-600">/api/v1/branches</code> (GET, POST, PUT, DELETE)
-              </p>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Branch Outlets Management</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Manage retail store outlets, branch codes, and local contact info</p>
+              </div>
             </div>
             <button
               onClick={handleOpenAddBranch}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Branch</span>
@@ -484,7 +486,7 @@ export default function SettingsFeature() {
 
           {loading ? (
             <div className="p-12 text-center text-slate-500 text-xs flex flex-col items-center gap-2">
-              <Loader2 className="w-6 h-6 animate-spin text-orange-500" />
+              <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
               <span>Loading branch outlets...</span>
             </div>
           ) : branches.length === 0 ? (
@@ -494,7 +496,7 @@ export default function SettingsFeature() {
               <p className="text-slate-500 text-xs max-w-sm mx-auto">Create your first branch outlet location to start managing regional menus, orders, and staff.</p>
               <button
                 onClick={handleOpenAddBranch}
-                className="mt-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5"
+                className="mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Create First Branch</span>
@@ -511,7 +513,7 @@ export default function SettingsFeature() {
                           {br.branchCode || `BR-${br.id}`}
                         </span>
                         {br.isMainBranch && (
-                          <span className="text-[10px] font-mono bg-orange-600/20 text-orange-600 font-bold px-2 py-0.5 rounded border border-orange-500/30">
+                          <span className="text-[10px] font-mono bg-blue-600/20 text-blue-600 font-bold px-2 py-0.5 rounded border border-blue-500/30">
                             Primary HQ
                           </span>
                         )}
@@ -538,19 +540,19 @@ export default function SettingsFeature() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-500 font-mono pt-2 border-t border-slate-200">
                     <div className="flex items-start gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0 mt-0.5" />
+                      <MapPin className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
                       <span>{br.city}{br.state ? `, ${br.state}` : ''} ({br.postalCode || '110001'})</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       <span>{br.mobileNumber || '+91 95482 11042'}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       <span className="truncate">{br.email || 'branch@storefront.local'}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <Clock className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       <span>{br.openingTime || '09:30 AM'} - {br.closingTime || '10:00 PM'}</span>
                     </div>
                   </div>
@@ -565,7 +567,7 @@ export default function SettingsFeature() {
               <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl p-6 space-y-6 shadow-2xl overflow-y-auto max-h-[90vh]">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-3">
                   <div className="flex items-center gap-2">
-                    <Building className="w-5 h-5 text-orange-500" />
+                    <Building className="w-5 h-5 text-blue-500" />
                     <h3 className="font-bold text-slate-900 text-base">
                       {editingBranch ? 'Edit Branch Outlet' : 'Create New Branch Outlet'}
                     </h3>
@@ -586,7 +588,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.branchCode}
                         onChange={(e) => setBranchForm({ ...branchForm, branchCode: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono uppercase focus:outline-none focus:border-blue-500"
                         placeholder="e.g. DEL01"
                         required
                       />
@@ -597,7 +599,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.branchName}
                         onChange={(e) => setBranchForm({ ...branchForm, branchName: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-500"
                         placeholder="e.g. Connaught Place Flagship"
                         required
                       />
@@ -611,7 +613,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.mobileNumber}
                         onChange={(e) => setBranchForm({ ...branchForm, mobileNumber: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-blue-500"
                         placeholder="+91 95482 11042"
                       />
                     </div>
@@ -621,7 +623,7 @@ export default function SettingsFeature() {
                         type="email"
                         value={branchForm.email}
                         onChange={(e) => setBranchForm({ ...branchForm, email: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-500"
                         placeholder="delhi@storefront.local"
                       />
                     </div>
@@ -634,7 +636,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.city}
                         onChange={(e) => setBranchForm({ ...branchForm, city: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-500"
                         placeholder="New Delhi"
                       />
                     </div>
@@ -644,7 +646,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.state}
                         onChange={(e) => setBranchForm({ ...branchForm, state: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-500"
                         placeholder="Delhi"
                       />
                     </div>
@@ -654,7 +656,7 @@ export default function SettingsFeature() {
                         type="text"
                         value={branchForm.postalCode}
                         onChange={(e) => setBranchForm({ ...branchForm, postalCode: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-blue-500"
                         placeholder="110001"
                       />
                     </div>
@@ -667,7 +669,7 @@ export default function SettingsFeature() {
                         type="time"
                         value={branchForm.openingTime}
                         onChange={(e) => setBranchForm({ ...branchForm, openingTime: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     <div className="space-y-1">
@@ -676,7 +678,7 @@ export default function SettingsFeature() {
                         type="time"
                         value={branchForm.closingTime}
                         onChange={(e) => setBranchForm({ ...branchForm, closingTime: e.target.value })}
-                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
@@ -693,7 +695,7 @@ export default function SettingsFeature() {
                         onChange={(e) => setBranchForm({ ...branchForm, isMainBranch: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+                      <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
                   </div>
 
@@ -708,7 +710,7 @@ export default function SettingsFeature() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20 disabled:opacity-50"
+                      className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-blue-600/20 disabled:opacity-50"
                     >
                       {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                       <span>{editingBranch ? 'Save Branch Changes' : 'Create Branch Outlet'}</span>
@@ -725,23 +727,24 @@ export default function SettingsFeature() {
           3. BUSINESS OPEN HOURS VIEW (/api/v1/settings/business-hours)
          ---------------------------------------------------- */}
       {isHoursView && (
-        <form onSubmit={handleSaveBusinessHours} className="bg-white border border-slate-200 rounded-2xl p-6 max-w-2xl space-y-6 shadow-xl">
-          <div className="flex justify-between items-start">
-            <div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-orange-500" />
-                <h2 className="font-display text-xl font-bold text-slate-900">Business Hours Configuration</h2>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Clock className="w-6 h-6 text-white" />
               </div>
-              <p className="text-slate-500 text-xs mt-1">
-                Integrated with <code className="font-mono text-orange-600">/api/v1/settings/business-hours</code> (GET &amp; PUT)
-              </p>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Business Hours Configuration</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure store opening, closing, and holiday schedules</p>
+              </div>
             </div>
             {loading && (
-              <span className="flex items-center gap-1.5 text-xs font-mono text-orange-600">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/14 border border-white/30 text-xs font-semibold text-white">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> Fetching...
               </span>
             )}
           </div>
+          <form onSubmit={handleSaveBusinessHours} className="wms-card p-6 w-full space-y-6">
 
           <div className="space-y-4">
             <div className="flex items-center justify-between bg-slate-50 border border-slate-200 p-4 rounded-xl">
@@ -756,7 +759,7 @@ export default function SettingsFeature() {
                   onChange={(e) => setBusinessHours({ ...businessHours, isStoreOpen: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
 
@@ -826,13 +829,14 @@ export default function SettingsFeature() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20 disabled:opacity-50"
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-blue-600/20 disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Business Hours</span>
             </button>
           </div>
         </form>
+        </div>
       )}
 
       {/* ----------------------------------------------------
@@ -844,23 +848,24 @@ export default function SettingsFeature() {
           5. TAX SETUP & GST VIEW (/api/v1/settings/tax)
          ---------------------------------------------------- */}
       {isTaxView && (
-        <form onSubmit={handleSaveTaxSettings} className="bg-white border border-slate-200 p-6 rounded-2xl max-w-xl space-y-6 shadow-xl">
-          <div className="flex justify-between items-start">
-            <div>
-              <div className="flex items-center gap-2">
-                <Percent className="w-5 h-5 text-orange-500" />
-                <h2 className="font-display text-xl font-bold text-slate-900">Tax Setup &amp; CGST / SGST Parameters</h2>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Percent className="w-6 h-6 text-white" />
               </div>
-              <p className="text-slate-500 text-xs mt-1">
-                Integrated with <code className="font-mono text-orange-600">/api/v1/settings/tax</code> (GET &amp; PUT)
-              </p>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Tax Setup &amp; CGST / SGST Parameters</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure GST rates, tax split, and billing tax rules</p>
+              </div>
             </div>
             {loading && (
-              <span className="flex items-center gap-1.5 text-xs font-mono text-orange-600">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/14 border border-white/30 text-xs font-semibold text-white">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> Fetching...
               </span>
             )}
           </div>
+          <form onSubmit={handleSaveTaxSettings} className="wms-card p-6 w-full space-y-6">
 
           <div className="space-y-4">
             <div className="flex items-center justify-between bg-slate-50 border border-slate-200 p-4 rounded-xl">
@@ -875,7 +880,7 @@ export default function SettingsFeature() {
                   onChange={(e) => setTaxSettings({ ...taxSettings, isTaxEnabled: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
 
@@ -915,11 +920,11 @@ export default function SettingsFeature() {
             <div className="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 p-3 rounded-xl font-mono text-xs">
               <div>
                 <span className="text-[10px] text-slate-500 uppercase block">CGST Split</span>
-                <span className="font-bold text-orange-600">{taxSettings.cgstRate ?? 2.5}%</span>
+                <span className="font-bold text-blue-600">{taxSettings.cgstRate ?? 2.5}%</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase block">SGST Split</span>
-                <span className="font-bold text-orange-600">{taxSettings.sgstRate ?? 2.5}%</span>
+                <span className="font-bold text-blue-600">{taxSettings.sgstRate ?? 2.5}%</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 uppercase block">Service Tax</span>
@@ -936,36 +941,38 @@ export default function SettingsFeature() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20 disabled:opacity-50"
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-blue-600/20 disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Apply &amp; Sync Tax Settings</span>
             </button>
           </div>
         </form>
+        </div>
       )}
 
       {/* ----------------------------------------------------
           6. RECEIPT & BARCODE PRINTER VIEW (/api/v1/settings/printer)
          ---------------------------------------------------- */}
       {isPrinterView && (
-        <form onSubmit={handleSavePrinterSettings} className="bg-white border border-slate-200 p-6 rounded-2xl max-w-xl space-y-6 shadow-xl">
-          <div className="flex justify-between items-start">
-            <div>
-              <div className="flex items-center gap-2">
-                <Printer className="w-5 h-5 text-orange-500" />
-                <h2 className="font-display text-xl font-bold text-slate-900">Receipt &amp; Barcode Printer Settings</h2>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Printer className="w-6 h-6 text-white" />
               </div>
-              <p className="text-slate-500 text-xs mt-1">
-                Integrated with <code className="font-mono text-orange-600">/api/v1/settings/printer</code> (GET &amp; PUT)
-              </p>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Receipt &amp; Barcode Printer Settings</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure thermal receipt printers, paper width, and auto-print rules</p>
+              </div>
             </div>
             {loading && (
-              <span className="flex items-center gap-1.5 text-xs font-mono text-orange-600">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/14 border border-white/30 text-xs font-semibold text-white">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> Fetching...
               </span>
             )}
           </div>
+          <form onSubmit={handleSavePrinterSettings} className="wms-card p-6 w-full space-y-6">
 
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1032,7 +1039,7 @@ export default function SettingsFeature() {
                     onChange={(e) => setPrinterSettings({ ...printerSettings, enableKotPrinting: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>
               </div>
 
@@ -1048,7 +1055,7 @@ export default function SettingsFeature() {
                     onChange={(e) => setPrinterSettings({ ...printerSettings, autoPrintReceipt: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600"></div>
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>
               </div>
             </div>
@@ -1058,13 +1065,14 @@ export default function SettingsFeature() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-orange-600/20 disabled:opacity-50"
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-blue-600/20 disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Printer Configuration</span>
             </button>
           </div>
         </form>
+        </div>
       )}
 
       {/* ----------------------------------------------------

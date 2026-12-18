@@ -20,6 +20,21 @@
 
 :root {
   --font-outfit: 'Outfit', system-ui, -apple-system, sans-serif;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-dark: #1E40AF;
+  --primary-light: #EFF6FF;
+  --sidebar-bg: #0A1B47;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-text: #DDE7FF;
+  --sidebar-active-accent: #38BDF8;
+  --sidebar-collapsed-width: 68px;
+  --sidebar-expanded-width: 262px;
+  --bg-app: #F3F6FB;
+  --bg-surface: #FFFFFF;
+  --border-light: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
 }
 
 @theme {
@@ -39,9 +54,472 @@
     top: 0;
     left: 0;
     font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-    @apply antialiased bg-zinc-50 text-zinc-900;
+    background:
+      radial-gradient(circle at 14% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 38%),
+      radial-gradient(circle at 92% 6%, rgba(14, 165, 233, 0.055) 0%, transparent 32%),
+      #F3F6FB;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
   }
   body, button, input, select, textarea, code, pre, kbd, samp {
     font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   }
 }
+
+/* ==========================================================================
+   WMS ENTERPRISE NAVY SIDEBAR & SQUIRCLE ICON BADGES
+   ========================================================================== */
+.wts-sq {
+  width: 28px;
+  height: 28px;
+  border-radius: 8.5px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 3px 8px -2px rgba(7, 19, 51, 0.45);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.wts-sq-sm {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 6.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 2px 5px -1px rgba(7, 19, 51, 0.38);
+}
+.wts-sq-lg {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.42), 0 8px 18px -6px rgba(15, 23, 42, 0.32);
+}
+.sq-blue    { background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%); }
+.sq-indigo  { background: linear-gradient(145deg, #818CF8 0%, #4F46E5 100%); }
+.sq-violet  { background: linear-gradient(145deg, #A78BFA 0%, #7C3AED 100%); }
+.sq-pink    { background: linear-gradient(145deg, #F472B6 0%, #DB2777 100%); }
+.sq-amber   { background: linear-gradient(145deg, #FBBF24 0%, #D97706 100%); }
+.sq-orange  { background: linear-gradient(145deg, #FB923C 0%, #EA580C 100%); }
+.sq-rose    { background: linear-gradient(145deg, #FB7185 0%, #E11D48 100%); }
+.sq-cyan    { background: linear-gradient(145deg, #22D3EE 0%, #0891B2 100%); }
+.sq-sky     { background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%); }
+.sq-emerald { background: linear-gradient(145deg, #34D399 0%, #16A34A 100%); }
+.sq-teal    { background: linear-gradient(145deg, #2DD4BF 0%, #0D9488 100%); }
+.sq-slate   { background: linear-gradient(145deg, #64748B 0%, #334155 100%); }
+.sq-red     { background: linear-gradient(145deg, #F87171 0%, #DC2626 100%); }
+
+.wms-sidebar {
+  background:
+    radial-gradient(circle at 18% 4%, rgba(56, 189, 248, 0.16) 0%, transparent 32%),
+    linear-gradient(180deg, #0D235C 0%, #0A1B47 65%, #071333 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 4px 0 20px rgba(7, 19, 51, 0.22);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.wms-sidebar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   WMS HERO BANNER & KPI CARDS
+   ========================================================================== */
+.pa-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.32) 0%, transparent 40%),
+    linear-gradient(125deg, #0D235C 0%, #1D4ED8 58%, #0EA5E9 100%);
+  box-shadow: 0 18px 36px -18px rgba(13, 35, 92, 0.55);
+}
+
+.dms-kpi-card {
+  position: relative;
+  border-radius: 14px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.dms-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+}
+.dms-kpi-blue    { background: linear-gradient(135deg, #1D4ED8, #2563EB); }
+.dms-kpi-amber   { background: linear-gradient(135deg, #B45309, #D97706); }
+.dms-kpi-cyan    { background: linear-gradient(135deg, #0E7490, #0891B2); }
+.dms-kpi-violet  { background: linear-gradient(135deg, #5B21B6, #7C3AED); }
+.dms-kpi-emerald { background: linear-gradient(135deg, #047857, #059669); }
+.dms-kpi-red     { background: linear-gradient(135deg, #B91C1C, #DC2626); }
+.dms-kpi-dark    { background: linear-gradient(135deg, #1E293B, #334155); }
+
+/* ==========================================================================
+   BOOKFLOW SWEETALERT — GLOWING FROSTED MODALS
+   ========================================================================== */
+.bfa-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.bfa-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bfa-shell {
+  padding: 6px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 32px 70px -16px rgba(15, 23, 42, 0.38);
+  transform: translateY(14px) scale(0.94);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  max-width: 410px;
+}
+.bfa-overlay.open .bfa-shell {
+  transform: translateY(0) scale(1);
+}
+.bfa-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #FFFFFF;
+  text-align: center;
+  padding: 32px 26px 24px;
+}
+.bfa-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 155px;
+  pointer-events: none;
+  z-index: 0;
+}
+.bfa-card.t-success .bfa-glow {
+  background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.45), rgba(167, 243, 208, 0.25) 45%, rgba(255, 255, 255, 0) 78%);
+}
+.bfa-card.t-error .bfa-glow {
+  background: radial-gradient(circle at 50% -10%, rgba(239, 68, 68, 0.42), rgba(254, 202, 202, 0.26) 45%, rgba(255, 255, 255, 0) 78%);
+}
+.bfa-card.t-warning .bfa-glow {
+  background: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.5), rgba(254, 243, 199, 0.3) 45%, rgba(255, 255, 255, 0) 78%);
+}
+.bfa-card.t-info .bfa-glow {
+  background: radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.42), rgba(219, 234, 254, 0.3) 45%, rgba(255, 255, 255, 0) 78%);
+}
+.bfa-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+.bfa-close:hover {
+  background: #FFFFFF;
+  color: #0F172A;
+  transform: scale(1.06);
+}
+.bfa-icon-tile {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  margin: 4px auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  animation: bfaPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bfa-icon-tile::before,
+.bfa-icon-tile::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+.bfa-icon-tile::after {
+  inset: -18px;
+  opacity: 0.45;
+  animation: bfaHalo 2.2s ease-out infinite;
+}
+@keyframes bfaHalo {
+  0% { transform: scale(0.86); opacity: 0.55; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes bfaPop {
+  0% { transform: scale(0.55) translateY(8px); opacity: 0; }
+  70% { transform: scale(1.07) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+.bfa-card.t-success .bfa-icon-tile {
+  background: radial-gradient(circle at 30% 25%, #6EE7B7 0%, #10B981 55%, #047857 100%);
+  box-shadow: 0 16px 32px -8px rgba(16, 185, 129, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.bfa-card.t-success .bfa-icon-tile::before { background: rgba(16, 185, 129, 0.14); }
+.bfa-card.t-success .bfa-icon-tile::after { border: 2px solid rgba(16, 185, 129, 0.45); }
+
+.bfa-card.t-error .bfa-icon-tile {
+  background: radial-gradient(circle at 30% 25%, #FCA5A5 0%, #EF4444 55%, #B91C1C 100%);
+  box-shadow: 0 16px 32px -8px rgba(239, 68, 68, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.bfa-card.t-error .bfa-icon-tile::before { background: rgba(239, 68, 68, 0.14); }
+.bfa-card.t-error .bfa-icon-tile::after { border: 2px solid rgba(239, 68, 68, 0.45); }
+
+.bfa-card.t-warning .bfa-icon-tile {
+  background: radial-gradient(circle at 30% 25%, #FDE68A 0%, #F59E0B 55%, #B45309 100%);
+  box-shadow: 0 16px 32px -8px rgba(245, 158, 11, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.bfa-card.t-warning .bfa-icon-tile::before { background: rgba(245, 158, 11, 0.14); }
+.bfa-card.t-warning .bfa-icon-tile::after { border: 2px solid rgba(245, 158, 11, 0.45); }
+
+.bfa-card.t-info .bfa-icon-tile {
+  background: radial-gradient(circle at 30% 25%, #93C5FD 0%, #2563EB 55%, #1E3A8A 100%);
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.bfa-card.t-info .bfa-icon-tile::before { background: rgba(37, 99, 235, 0.14); }
+.bfa-card.t-info .bfa-icon-tile::after { border: 2px solid rgba(37, 99, 235, 0.45); }
+
+.bfa-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+.bfa-msg {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #64748B;
+}
+.bfa-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+}
+.bfa-btn {
+  flex: 1;
+  border: 0;
+  border-radius: 9999px;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.bfa-btn:hover { transform: translateY(-1px); }
+.bfa-btn-ghost {
+  background: #FFFFFF;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+}
+.bfa-btn-ghost:hover { background: #F8FAFC; }
+.bfa-btn-primary {
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.52);
+}
+.bfa-card.t-success .bfa-btn-primary {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.52);
+}
+.bfa-card.t-error .bfa-btn-primary {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  box-shadow: 0 8px 20px -6px rgba(239, 68, 68, 0.52);
+}
+.bfa-card.t-warning .bfa-btn-primary {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.52);
+}
+
+/* ==========================================================================
+   GLOBAL WMS ENTERPRISE TABLES, DROPDOWNS & FORM ELEMENTS (ALL ADMIN PAGES)
+   ========================================================================== */
+#storefront-panel-root main table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+#storefront-panel-root main table thead th {
+  background: #1A2233 !important;
+  color: #FFFFFF !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #1A2233 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 0.65rem 0.75rem !important;
+  white-space: nowrap;
+}
+
+#storefront-panel-root main table thead th:last-child {
+  border-right: none !important;
+}
+
+#storefront-panel-root main table tbody td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #E2E8F0;
+  border-right: 1px solid #E2E8F0;
+  vertical-align: middle;
+}
+
+#storefront-panel-root main table tbody td:last-child {
+  border-right: none;
+}
+
+#storefront-panel-root main table tbody tr:hover {
+  background-color: #F8FAFC !important;
+}
+
+#storefront-panel-root main table tbody tr:last-child td {
+  border-bottom-width: 0;
+}
+
+/* Crisp WMS Dropdowns (<select>) & Inputs across all admin pages & modals */
+#storefront-panel-root main select,
+#storefront-panel-root main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+#storefront-panel-root main textarea {
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#storefront-panel-root main select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-height: 38px;
+  padding-right: 2.25rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+
+#storefront-panel-root main select:focus,
+#storefront-panel-root main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+#storefront-panel-root main textarea:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+  outline: none !important;
+}
+
+#storefront-panel-root main label:not(:has(input[type="checkbox"])):not(:has(input[type="radio"])) {
+  display: block;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+/* WMS Card & Filter Bar Helpers */
+.wms-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.wms-card-header {
+  padding: 0.85rem 1.2rem;
+  background: linear-gradient(90deg, #F8FAFC 0%, #EFF6FF 100%);
+  color: #0F172A;
+  font-weight: 700;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.wms-filter-bar {
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Auto-upgrade sub-page top header strips to WMS enterprise hero banners */
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.32) 0%, transparent 40%),
+    linear-gradient(125deg, #0D235C 0%, #1D4ED8 58%, #0EA5E9 100%);
+  border: 0;
+  border-radius: 20px;
+  padding: 20px 26px;
+  color: #FFFFFF;
+  box-shadow: 0 18px 36px -18px rgba(13, 35, 92, 0.55);
+}
+
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) h1,
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) h2 {
+  color: #FFFFFF !important;
+}
+
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) p {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) button,
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) a {
+  background: #FFFFFF !important;
+  color: #0D235C !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+}
+
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) button:hover,
+#storefront-panel-root main > div > div:first-child:has(h1, h2):not(.pa-hero):not(.wms-no-header):not(:has(.pa-hero)):not(:has(table)):not(:has(.grid)):not(:has(.wms-card)) a:hover {
+  background: #EFF6FF !important;
+}
+
+/* Subtle WMS elevation for white content cards across all admin pages */
+#storefront-panel-root main .bg-white.border.rounded-2xl {
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+

@@ -336,44 +336,49 @@ export default function ProductsSkusView() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-            Product &amp; Stock Management
-          </h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
-            Retail SKU catalog, barcode master, GST pricing, and minimum stock alerts
-          </p>
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <Package className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Product &amp; Stock Management
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Retail SKU catalog, barcode master, GST pricing, and minimum stock alerts
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={openAddModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            Add Product
+          </button>
           <button
             onClick={() => setImportOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <Upload className="h-4 w-4 text-zinc-500" />
+            <Upload className="h-3.5 w-3.5" />
             Import CSV
           </button>
           <button
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 hover:bg-white/25 border border-white/36 text-white text-[0.83rem] font-semibold hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <Download className="h-4 w-4 text-zinc-500" />
+            <Download className="h-3.5 w-3.5" />
             Export CSV
-          </button>
-          <button
-            onClick={openAddModal}
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-700 cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            Add Product
           </button>
         </div>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="wms-card grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
@@ -384,7 +389,7 @@ export default function ProductsSkusView() {
               setPage(1);
             }}
             placeholder="Search by product name, SKU, or barcode..."
-            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -395,7 +400,7 @@ export default function ProductsSkusView() {
             setPage(1);
           }}
           aria-label="Category filter"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           {categoryOptions.map((c) => (
             <option key={c} value={c}>
@@ -411,7 +416,7 @@ export default function ProductsSkusView() {
             setPage(1);
           }}
           aria-label="Supplier filter"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           {supplierOptions.map((s) => (
             <option key={s} value={s}>
@@ -427,7 +432,7 @@ export default function ProductsSkusView() {
             setPage(1);
           }}
           aria-label="Stock status filter"
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
         >
           <option value="All">All Stock Status</option>
           <option value="In Stock">In Stock</option>
@@ -443,6 +448,7 @@ export default function ProductsSkusView() {
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-zinc-200 bg-zinc-50 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
               <tr>
+                <th className="w-16 text-center">Sr. No</th>
                 <th className="px-3 py-3">Product</th>
                 <th className="px-2.5 py-3">
                   <button
@@ -485,17 +491,18 @@ export default function ProductsSkusView() {
             <tbody className="divide-y divide-zinc-100">
               {paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-6 py-12 text-center text-sm text-zinc-500">
+                  <td colSpan={10} className="px-6 py-12 text-center text-sm text-zinc-500">
                     <Package className="mx-auto mb-2 h-8 w-8 text-zinc-300" />
                     No products match the current filters.
                   </td>
                 </tr>
               ) : (
-                paginated.map((p) => {
+                paginated.map((p, idx) => {
                   const status = getStockStatus(p.availableStock, p.minStock);
                   const stockVal = p.availableStock * p.purchasePrice;
                   return (
                     <tr key={p.id} className="hover:bg-zinc-50/80">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2.5">
                           {p.imageUrl ? (
@@ -565,7 +572,7 @@ export default function ProductsSkusView() {
                               setRestockQty(String(p.reorderQuantity || 20));
                             }}
                             title="Stock In"
-                            className="rounded-md p-1.5 text-orange-600 hover:bg-orange-50 cursor-pointer"
+                            className="rounded-md p-1.5 text-blue-600 hover:bg-blue-50 cursor-pointer"
                           >
                             <PackagePlus className="h-3.5 w-3.5" />
                           </button>
@@ -676,7 +683,7 @@ export default function ProductsSkusView() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Wireless Barcode Scanner Pro"
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -686,7 +693,7 @@ export default function ProductsSkusView() {
                       value={formData.sku}
                       onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
                       placeholder="e.g. SKU-1025"
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -698,7 +705,7 @@ export default function ProductsSkusView() {
                       value={formData.barcode}
                       onChange={(e) => setFormData({ ...formData, barcode: e.target.value })}
                       placeholder="e.g. 8901234567890"
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -711,7 +718,7 @@ export default function ProductsSkusView() {
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       placeholder="Select or enter category"
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                     <datalist id="retail-categories">
                       {categoryOptions
@@ -726,7 +733,7 @@ export default function ProductsSkusView() {
                     <select
                       value={formData.unit}
                       onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     >
                       <option value="pcs">pcs (Pieces)</option>
                       <option value="box">box (Box)</option>
@@ -756,7 +763,7 @@ export default function ProductsSkusView() {
                       onChange={(e) =>
                         setFormData({ ...formData, purchasePrice: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -770,7 +777,7 @@ export default function ProductsSkusView() {
                       onChange={(e) =>
                         setFormData({ ...formData, sellingPrice: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -782,7 +789,7 @@ export default function ProductsSkusView() {
                       onChange={(e) =>
                         setFormData({ ...formData, taxRate: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     >
                       <option value={0}>0% (Exempt)</option>
                       <option value={5}>5% GST</option>
@@ -811,7 +818,7 @@ export default function ProductsSkusView() {
                       onChange={(e) =>
                         setFormData({ ...formData, availableStock: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -825,7 +832,7 @@ export default function ProductsSkusView() {
                       onChange={(e) =>
                         setFormData({ ...formData, minStock: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -835,7 +842,7 @@ export default function ProductsSkusView() {
                     <select
                       value={formData.supplier}
                       onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     >
                       <option value="">No supplier selected</option>
                       {suppliers.map((s) => (
@@ -855,7 +862,7 @@ export default function ProductsSkusView() {
                       value={formData.imageUrl}
                       onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                       placeholder="https://example.com/product.jpg"
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -881,7 +888,7 @@ export default function ProductsSkusView() {
               <button
                 disabled={saving}
                 onClick={() => handleSubmitForm(false)}
-                className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50 cursor-pointer"
+                className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Product'}
               </button>
@@ -918,7 +925,7 @@ export default function ProductsSkusView() {
                 </div>
                 <div>
                   <span className="text-xs text-zinc-500">Stock Valuation</span>
-                  <div className="text-lg font-bold text-orange-600">
+                  <div className="text-lg font-bold text-blue-600">
                     ₹{(viewProduct.availableStock * viewProduct.purchasePrice).toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -1019,7 +1026,7 @@ export default function ProductsSkusView() {
                   min={1}
                   value={restockQty}
                   onChange={(e) => setRestockQty(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -1030,7 +1037,7 @@ export default function ProductsSkusView() {
                   type="text"
                   value={restockRef}
                   onChange={(e) => setRestockRef(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 font-mono text-sm focus:border-orange-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 font-mono text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -1043,7 +1050,7 @@ export default function ProductsSkusView() {
               </button>
               <button
                 onClick={handleRestockConfirm}
-                className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 cursor-pointer"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
               >
                 Confirm Stock In
               </button>
@@ -1109,7 +1116,7 @@ export default function ProductsSkusView() {
               value={csvPaste}
               onChange={(e) => setCsvPaste(e.target.value)}
               placeholder={`Name,SKU,Barcode,Category,Unit,OpeningStock,MinStock,PurchasePrice,SellingPrice,GSTRate\nUSB-C Thermal Printer,SKU-4401,8901122334455,POS Hardware,pcs,12,4,2400,3299,18`}
-              className="mt-3 w-full rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs text-zinc-800 focus:border-orange-500 focus:bg-white focus:outline-none"
+              className="mt-3 w-full rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs text-zinc-800 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
@@ -1120,7 +1127,7 @@ export default function ProductsSkusView() {
               </button>
               <button
                 onClick={handleImportCsv}
-                className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 Import Rows
               </button>

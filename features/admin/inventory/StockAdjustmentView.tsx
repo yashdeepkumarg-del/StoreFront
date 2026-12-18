@@ -73,19 +73,29 @@ export default function StockAdjustmentView() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-950">Stock Adjustment</h1>
-        <p className="mt-0.5 text-sm text-zinc-500">
-          Reconcile damaged goods, count discrepancies, shrinkage, or returns with audit tracking
-        </p>
+    <div className="space-y-5">
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <SlidersHorizontal className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Stock Adjustment
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Reconcile damaged goods, count discrepancies, shrinkage, or returns with audit tracking
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Form Card */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 lg:col-span-5 h-fit"
+          className="wms-card p-5 space-y-4 lg:col-span-5 h-fit"
         >
           <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-900">
@@ -102,7 +112,7 @@ export default function StockAdjustmentView() {
             <select
               value={selectedProduct?.id || ''}
               onChange={(e) => setProductId(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             >
               {activeProducts.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -120,7 +130,7 @@ export default function StockAdjustmentView() {
               <select
                 value={adjustmentType}
                 onChange={(e) => setAdjustmentType(e.target.value as 'Increase' | 'Decrease')}
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
               >
                 <option value="Decrease">Decrease (-)</option>
                 <option value="Increase">Increase (+)</option>
@@ -136,7 +146,7 @@ export default function StockAdjustmentView() {
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
                 required
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-900 focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-900 focus:border-blue-500 focus:outline-none"
               />
             </div>
           </div>
@@ -146,7 +156,7 @@ export default function StockAdjustmentView() {
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
             >
               {REASONS.map((r) => (
                 <option key={r} value={r}>
@@ -163,7 +173,7 @@ export default function StockAdjustmentView() {
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Explain why stock is being adjusted..."
-              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
             />
           </div>
 
@@ -195,7 +205,7 @@ export default function StockAdjustmentView() {
                     {prevQty} {selectedProduct.unit}
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-orange-600" />
+                <ArrowRight className="h-4 w-4 text-blue-600" />
                 <div className="text-right">
                   <span className="block text-xs text-zinc-500">After</span>
                   <span
@@ -215,7 +225,7 @@ export default function StockAdjustmentView() {
               type="checkbox"
               checked={applyImmediately}
               onChange={(e) => setApplyImmediately(e.target.checked)}
-              className="rounded border-zinc-300 text-orange-600 focus:ring-orange-500"
+              className="rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
             />
             Approve and apply stock change immediately
           </label>
@@ -223,7 +233,7 @@ export default function StockAdjustmentView() {
           <button
             type="submit"
             disabled={submitting || !selectedProduct}
-            className="w-full rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 disabled:opacity-50 cursor-pointer"
+            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
           >
             {submitting
               ? 'Saving...'
@@ -245,6 +255,7 @@ export default function StockAdjustmentView() {
             <table className="w-full text-left text-sm">
               <thead className="bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 <tr>
+                  <th className="w-16 text-center">Sr. No</th>
                   <th className="px-4 py-2.5">Adj No</th>
                   <th className="px-4 py-2.5">Product</th>
                   <th className="px-4 py-2.5">Change</th>
@@ -256,13 +267,14 @@ export default function StockAdjustmentView() {
               <tbody className="divide-y divide-zinc-100">
                 {adjustments.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-10 text-center text-xs text-zinc-500">
+                    <td colSpan={7} className="px-5 py-10 text-center text-xs text-zinc-500">
                       No stock adjustments recorded yet.
                     </td>
                   </tr>
                 ) : (
-                  adjustments.map((a) => (
+                  adjustments.map((a, idx) => (
                     <tr key={a.id} className="hover:bg-zinc-50/70">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="px-4 py-3 font-mono text-xs font-semibold text-zinc-800">
                         {a.adjustmentNo}
                       </td>

@@ -107,31 +107,39 @@ export default function StockInView() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">Stock In (Receive Stock)</h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
-            Quickly add incoming inventory from suppliers or direct wholesale purchases
-          </p>
+    <div className="space-y-5">
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <PackagePlus className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Stock In (Receive Stock)
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Quickly add incoming inventory from suppliers or direct wholesale purchases
+            </p>
+          </div>
         </div>
         <button
           onClick={handleExport}
-          className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
         >
-          <Download className="h-4 w-4 text-zinc-500" />
+          <Download className="h-4 w-4" />
           Export Stock-In Log
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left: Simple Stock In Form */}
         <form
           onSubmit={handleConfirmStockIn}
-          className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 lg:col-span-5 h-fit"
+          className="wms-card p-5 space-y-4 lg:col-span-5 h-fit"
         >
           <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
               <PackagePlus className="h-4 w-4" />
             </span>
             <div>
@@ -145,7 +153,7 @@ export default function StockInView() {
             <select
               value={selectedProductId}
               onChange={(e) => setSelectedProductId(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             >
               {activeProducts.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -166,7 +174,7 @@ export default function StockInView() {
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
                 required
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-900 focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-900 focus:border-blue-500 focus:outline-none"
               />
             </div>
             <div>
@@ -178,7 +186,7 @@ export default function StockInView() {
                 value={referenceNo}
                 onChange={(e) => setReferenceNo(e.target.value)}
                 placeholder="e.g. INV-2041"
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
               />
             </div>
           </div>
@@ -190,7 +198,7 @@ export default function StockInView() {
             <select
               value={supplierName}
               onChange={(e) => setSupplierName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none"
             >
               <option value="">Direct Purchase / Self</option>
               {suppliers.map((s) => (
@@ -214,7 +222,7 @@ export default function StockInView() {
                     {selectedProduct.availableStock} {selectedProduct.unit}
                   </span>
                 </div>
-                <ArrowRight className="h-4 w-4 text-orange-600" />
+                <ArrowRight className="h-4 w-4 text-blue-600" />
                 <div className="text-right">
                   <span className="text-xs text-zinc-500 block">New Stock</span>
                   <span className="font-bold text-emerald-600">
@@ -228,7 +236,7 @@ export default function StockInView() {
           <button
             type="submit"
             disabled={submitting || !selectedProduct}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 disabled:opacity-50 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
           >
             <CheckCircle2 className="h-4 w-4" />
             {submitting ? 'Updating Stock...' : 'Confirm Stock In'}
@@ -249,7 +257,7 @@ export default function StockInView() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by product or ref..."
-                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pl-8 pr-3 text-xs text-zinc-900 focus:border-orange-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pl-8 pr-3 text-xs text-zinc-900 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -258,6 +266,7 @@ export default function StockInView() {
             <table className="w-full text-left text-sm">
               <thead className="bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                 <tr>
+                  <th className="w-16 text-center">Sr. No</th>
                   <th className="px-4 py-2.5">Date</th>
                   <th className="px-4 py-2.5">Product</th>
                   <th className="px-4 py-2.5 text-right">Added</th>
@@ -268,13 +277,14 @@ export default function StockInView() {
               <tbody className="divide-y divide-zinc-100">
                 {stockInHistory.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-xs text-zinc-500">
+                    <td colSpan={6} className="px-4 py-10 text-center text-xs text-zinc-500">
                       No Stock-In entries recorded yet. Use the form on the left to receive stock.
                     </td>
                   </tr>
                 ) : (
-                  stockInHistory.slice(0, 12).map((m) => (
+                  stockInHistory.slice(0, 12).map((m, idx) => (
                     <tr key={m.id} className="hover:bg-zinc-50/70">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="px-4 py-3 text-xs text-zinc-500">
                         {new Date(m.timestamp).toLocaleDateString()}
                       </td>

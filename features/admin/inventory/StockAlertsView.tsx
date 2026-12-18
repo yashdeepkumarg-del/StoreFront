@@ -51,23 +51,31 @@ export default function StockAlertsView() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">Stock Alerts</h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
-            Monitor low-stock, out-of-stock, and expiring retail items with 1-click Stock In
-          </p>
+      {/* WMS Hero Banner */}
+      <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+            <AlertTriangle className="w-6 h-6 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">
+              Stock Alerts
+            </h1>
+            <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">
+              Monitor low-stock, out-of-stock, and expiring retail items with 1-click Stock In
+            </p>
+          </div>
         </div>
         <Link
           href="/admin/inventory/stock-in"
-          className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] hover:-translate-y-0.5 transition-all"
         >
           <PackagePlus className="h-4 w-4" /> Go to Stock In
         </Link>
       </div>
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-zinc-200 pb-3">
+      {/* WMS Pill Tabs */}
+      <div className="flex flex-wrap gap-2">
         {[
           { key: 'all', label: `All Alerts (${categorized.combined.length})` },
           { key: 'out', label: `Out of Stock (${categorized.out.length})` },
@@ -77,10 +85,10 @@ export default function StockAlertsView() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key as AlertTab)}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer border ${
               activeTab === tab.key
-                ? 'bg-zinc-950 text-white'
-                : 'border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
+                ? 'bg-gradient-to-br from-[#102B6B] to-[#2563EB] border-[#1D4ED8] text-white shadow-[0_6px_14px_-6px_rgba(37,99,235,0.5)]'
+                : 'bg-white border-slate-300 text-slate-600 hover:border-[#2563EB] hover:text-[#1D4ED8] hover:bg-blue-50/60'
             }`}
           >
             {tab.label}
@@ -89,11 +97,12 @@ export default function StockAlertsView() {
       </div>
 
       {/* Alert List Table */}
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="wms-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               <tr>
+                <th className="w-16 text-center">Sr. No</th>
                 <th className="px-5 py-3">Product</th>
                 <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3 text-right">Available</th>
@@ -106,17 +115,18 @@ export default function StockAlertsView() {
             <tbody className="divide-y divide-zinc-100">
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-12 text-center text-sm text-zinc-500">
+                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-zinc-500">
                     <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-emerald-500" />
                     No stock alerts in this category.
                   </td>
                 </tr>
               ) : (
-                rows.map((p) => {
+                rows.map((p, idx) => {
                   const status = getStockStatus(p.availableStock, p.minStock);
                   const suggested = Math.max(p.reorderQuantity || 20, p.minStock * 2 - p.availableStock);
                   return (
                     <tr key={p.id} className="hover:bg-zinc-50/80">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="px-5 py-3.5">
                         <div className="font-medium text-zinc-950">{p.name}</div>
                         <div className="font-mono text-xs text-zinc-500">{p.sku}</div>
@@ -138,7 +148,7 @@ export default function StockAlertsView() {
                             <AlertTriangle className="h-3.5 w-3.5" /> Low Stock
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-orange-700">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
                             <Clock className="h-3.5 w-3.5" /> Expiring ({p.expiryDate})
                           </span>
                         )}
@@ -148,7 +158,7 @@ export default function StockAlertsView() {
                         <div className="inline-flex items-center gap-2">
                           <button
                             onClick={() => restockProduct(p.id, suggested, 'ALERT-STOCK-IN')}
-                            className="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700 cursor-pointer"
+                            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 cursor-pointer"
                           >
                             + Add {suggested} {p.unit}
                           </button>

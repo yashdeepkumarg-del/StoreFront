@@ -3,7 +3,19 @@
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useRestaurant, MenuItem, Order, OrderStatus } from '@/context/RestaurantContext';
-import { Search, Printer, Barcode, ReceiptText, MessageSquare } from 'lucide-react';
+import {
+  Search,
+  Printer,
+  Barcode,
+  ReceiptText,
+  MessageSquare,
+  LayoutGrid,
+  List,
+  Trash2,
+  X,
+  Plus,
+  ShoppingCart,
+} from 'lucide-react';
 
 export default function POSFeature() {
   const {
@@ -22,6 +34,7 @@ export default function POSFeature() {
   const [posSearchTerm, setPosSearchTerm] = useState('');
   const [barcodeInput, setBarcodeInput] = useState('');
   const [posSelectedCategory, setPosSelectedCategory] = useState<string>('All');
+  const [posViewMode, setPosViewMode] = useState<'grid' | 'list'>('grid');
   const [returnReasons, setReturnReasons] = useState<Record<string, string>>({});
   
   // Manual POS Cart
@@ -242,7 +255,7 @@ export default function POSFeature() {
     <div className="space-y-6 animate-fade-in relative">
       
       {alertMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-orange-600 text-white px-5 py-3 rounded-2xl shadow-xl border border-orange-500 font-semibold text-xs">
+        <div className="fixed bottom-6 right-6 z-50 bg-blue-600 text-white px-5 py-3 rounded-2xl shadow-xl border border-blue-500 font-semibold text-xs">
           {alertMsg}
         </div>
       )}
@@ -251,239 +264,421 @@ export default function POSFeature() {
           1. ORIGINAL BILLING VIEW (DEFAULT)
          ---------------------------------------------------- */}
       {!isOrdersView && !isHistoryView && !isReturnsView && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* POS Left Panel: Barcode Scanner & Product Selector */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* Barcode / SKU Quick-Scan Bar */}
-            <form onSubmit={handleBarcodeScan} className="flex gap-2 bg-white border border-slate-200 p-3 rounded-2xl">
-              <div className="relative flex-grow">
-                <Barcode className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="Scan barcode or enter SKU / Item ID and press Enter..."
-                  value={barcodeInput}
-                  onChange={(e) => setBarcodeInput(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 focus:border-orange-500 rounded-xl text-xs focus:outline-none text-slate-900 font-mono"
-                />
+        <div className="space-y-5">
+          {/* WMS POS Hero Banner */}
+          <div className="pa-hero px-6 py-4 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[44px] h-[44px] rounded-[13px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <ReceiptText className="w-5 h-5 text-white" />
               </div>
-              <button
-                type="submit"
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0"
-              >
-                Scan Add
-              </button>
-            </form>
-
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white border border-slate-200 p-4 rounded-2xl">
-              <div className="relative flex-grow w-full">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 w-4 h-4" />
-                <input 
-                  type="text" 
-                  placeholder="Search product name or SKU code..." 
-                  value={posSearchTerm}
-                  onChange={(e) => setPosSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none text-slate-900 font-medium"
-                />
+              <div className="min-w-0">
+                <h2 className="text-[1.3rem] font-extrabold text-white leading-tight m-0">
+                  Cashier POS Billing Terminal
+                </h2>
+                <p className="text-[0.83rem] text-white/85 font-medium mt-0.5 m-0">
+                  Barcode scan, instant SKU search, GST billing &amp; split-payment checkout
+                </p>
               </div>
-              <select 
-                value={posSelectedCategory}
-                onChange={(e) => setPosSelectedCategory(e.target.value)}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-bold text-slate-900 cursor-pointer"
-              >
-                <option value="All">All Categories</option>
-                {categories.map((c) => {
-                  const catName = typeof c === 'string' ? c : c.name;
-                  return <option key={catName} value={catName}>{catName}</option>;
-                })}
-              </select>
             </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {filteredMenuItems.map((item) => (
-                <div 
-                  key={item.id}
-                  onClick={() => handleQuickAddToPOSCart(item)}
-                  className={`bg-white border border-slate-200 p-4 rounded-xl cursor-pointer hover:border-orange-600 transition-all flex flex-col justify-between min-h-[120px] ${!item.isAvailable ? 'opacity-50 grayscale pointer-events-none' : ''}`}
-                >
-                  <div className="space-y-1">
-                    <div className="flex justify-between items-start">
-                      <span className="text-[9px] font-mono text-slate-500 uppercase">
-                        {item.itemCode || `SKU-${item.id}`}
-                      </span>
-                      {((item.addons && item.addons.length > 0) || (item.variants && item.variants.length > 0)) && (
-                        <span className="text-[9px] bg-orange-500/10 text-orange-600 font-mono px-1.5 py-0.5 rounded border border-orange-500/20">
-                          +Variants
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="font-bold text-xs text-slate-900 leading-tight">{item.name}</h4>
-                    <p className="text-[10px] text-slate-500 font-mono">{item.category}</p>
-                  </div>
-                  <div className="flex justify-between items-center pt-2 border-t border-slate-200">
-                    <span className="font-mono text-xs text-orange-500 font-bold">₹{item.price}</span>
-                    <span className="text-[9px] font-mono text-emerald-600">{item.isAvailable ? 'In Stock' : 'Out'}</span>
-                  </div>
-                </div>
-              ))}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/14 border border-white/30 text-xs font-semibold text-white">
+                {menuItems.length} Catalog SKUs
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#0D235C] text-xs font-bold shadow-sm">
+                <ShoppingCart className="w-3.5 h-3.5" />
+                {posCart.reduce((s, i) => s + i.quantity, 0)} Items in Cart
+              </span>
             </div>
           </div>
 
-          {/* POS Right Panel: Cart & Checkout */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between min-h-[500px]">
-              
-              <div className="space-y-6">
-                <div className="border-b border-slate-200 pb-4 flex justify-between items-center">
-                  <p className="font-display font-bold text-base text-slate-900">Active POS Billing Cart</p>
-                  <span className="text-xs font-mono text-slate-500">Invoice: #{orders.length + 1001}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* POS Left Panel: Barcode Scanner, Filters & Scalable Catalog */}
+            <div className="lg:col-span-7 xl:col-span-8 space-y-4">
+              {/* Scanner + Search + View Toggle Card */}
+              <div className="wms-card p-3.5 space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  <form onSubmit={handleBarcodeScan} className="flex gap-2">
+                    <div className="relative flex-grow">
+                      <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2563EB] w-4 h-4" />
+                      <input
+                        type="text"
+                        placeholder="Scan barcode or SKU + Enter..."
+                        value={barcodeInput}
+                        onChange={(e) => setBarcodeInput(e.target.value)}
+                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="px-3.5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0"
+                    >
+                      Scan Add
+                    </button>
+                  </form>
+
+                  <div className="flex gap-2">
+                    <div className="relative flex-grow">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                      <input
+                        type="text"
+                        placeholder="Filter by name, SKU, or ID..."
+                        value={posSearchTerm}
+                        onChange={(e) => setPosSearchTerm(e.target.value)}
+                        className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
+                      />
+                      {posSearchTerm && (
+                        <button
+                          type="button"
+                          onClick={() => setPosSearchTerm('')}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                          aria-label="Clear search"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setPosViewMode('grid')}
+                        title="Grid View"
+                        className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+                          posViewMode === 'grid'
+                            ? 'bg-[#2563EB] text-white shadow-xs'
+                            : 'text-slate-500 hover:text-slate-900'
+                        }`}
+                      >
+                        <LayoutGrid className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPosViewMode('list')}
+                        title="Compact List View (for large catalogs)"
+                        className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+                          posViewMode === 'list'
+                            ? 'bg-[#2563EB] text-white shadow-xs'
+                            : 'text-slate-500 hover:text-slate-900'
+                        }`}
+                      >
+                        <List className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                <form id="pos-billing-form" onSubmit={handlePOSOrderSubmit} className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1 col-span-2">
-                    <label className="text-[9px] font-mono uppercase text-slate-500">Customer Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="Walk-in Customer / Member name"
-                      value={posCustomerName}
-                      onChange={(e) => setPosCustomerName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none text-slate-900"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[9px] font-mono uppercase text-slate-500">Mobile Phone</label>
-                    <input 
-                      type="tel" 
-                      placeholder="Customer mobile"
-                      value={posCustomerPhone}
-                      onChange={(e) => setPosCustomerPhone(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none text-slate-900"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[9px] font-mono uppercase text-slate-500">Channel</label>
-                    <select 
-                      value={posOrderType}
-                      onChange={(e) => setPosOrderType(e.target.value as any)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none text-slate-900 cursor-pointer"
-                    >
-                      <option value="Dine In">Walk-In Counter Sale</option>
-                      <option value="Take Away">In-Store Pickup</option>
-                      <option value="Delivery">Home Delivery Dispatch</option>
-                    </select>
-                  </div>
-                </form>
-
-                {/* Cart Items List */}
-                <div className="space-y-3 pt-4 border-t border-slate-200">
-                  {posCart.length === 0 ? (
-                    <div className="text-center py-10 text-slate-500 text-xs font-mono">
-                      POS cart empty. Scan a barcode or tap products on the left to add.
-                    </div>
-                  ) : (
-                    posCart.map((item, idx) => {
-                      const unitPrice = getPOSItemUnitPrice(item);
-                      return (
-                        <div key={item.id || idx} className="space-y-1.5 border-b border-slate-200 pb-2.5 text-xs">
-                          <div className="flex justify-between items-start gap-2">
-                            <div className="space-y-0.5 min-w-0 flex-1">
-                              <p className="font-bold text-slate-900">{item.menuItem.name}</p>
-                              {item.selectedVariant && (
-                                <p className="text-[10px] text-amber-700">Variant: {item.selectedVariant.name} (+₹{item.selectedVariant.price})</p>
-                              )}
-                              {item.selectedAddons && item.selectedAddons.length > 0 && (
-                                <p className="text-[10px] text-orange-600 leading-snug">
-                                  + Addons: {item.selectedAddons.map(a => `${a.name} (+₹${a.price})`).join(', ')}
-                                </p>
-                              )}
-                              <p className="text-[10px] text-slate-500">₹{unitPrice} each</p>
-                            </div>
-                            <div className="flex items-center gap-2.5 shrink-0">
-                              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
-                                <button type="button" onClick={() => handlePOSCartQuantity(idx, -1)} className="px-2 py-0.5 text-slate-500 hover:bg-slate-100 cursor-pointer">-</button>
-                                <span className="font-bold px-2 text-[11px] text-slate-900">{item.quantity}</span>
-                                <button type="button" onClick={() => handlePOSCartQuantity(idx, 1)} className="px-2 py-0.5 text-slate-500 hover:bg-slate-100 cursor-pointer">+</button>
-                              </div>
-                              <span className="font-bold text-slate-700 w-16 text-right">₹{unitPrice * item.quantity}</span>
-                            </div>
-                          </div>
-                          <div className="relative">
-                            <MessageSquare className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                            <input
-                              type="text"
-                              value={item.notes || ''}
-                              onChange={(e) => handlePOSCartNotes(idx, e.target.value)}
-                              aria-label={`Remark for ${item.menuItem.name}`}
-                              placeholder="Add item remark (e.g. gift wrap, serial #, warranty)..."
-                              className="w-full pl-7 pr-2.5 py-1 bg-zinc-50 border border-zinc-200 focus:border-orange-500 focus:bg-white rounded-lg text-[11px] text-zinc-800 placeholder:text-zinc-400 focus:outline-none"
-                            />
-                          </div>
-                        </div>
-                      );
-                    })
-                  )}
+                {/* Scrollable Category Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setPosSelectedCategory('All')}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap border cursor-pointer transition-all ${
+                      posSelectedCategory === 'All'
+                        ? 'bg-gradient-to-br from-[#102B6B] to-[#2563EB] border-[#1D4ED8] text-white shadow-xs'
+                        : 'bg-white border-slate-200 text-slate-600 hover:border-[#2563EB] hover:text-[#1D4ED8]'
+                    }`}
+                  >
+                    All ({menuItems.length})
+                  </button>
+                  {categories.map((c) => {
+                    const catName = typeof c === 'string' ? c : c.name;
+                    const count = menuItems.filter((m) => m.category === catName).length;
+                    const active = posSelectedCategory === catName;
+                    return (
+                      <button
+                        key={catName}
+                        type="button"
+                        onClick={() => setPosSelectedCategory(catName)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap border cursor-pointer transition-all ${
+                          active
+                            ? 'bg-gradient-to-br from-[#102B6B] to-[#2563EB] border-[#1D4ED8] text-white shadow-xs'
+                            : 'bg-white border-slate-200 text-slate-600 hover:border-[#2563EB] hover:text-[#1D4ED8]'
+                        }`}
+                      >
+                        {catName} ({count})
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Calculations & Submit button */}
-              {posCart.length > 0 && (
-                <div className="space-y-4 pt-4 border-t border-slate-200">
-                  
-                  <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-2">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-500">Split Payment:</span>
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => setActiveBillSplit(s => Math.max(1, s - 1))} className="px-2 py-0.5 bg-white border border-slate-200 rounded text-xs cursor-pointer">-</button>
-                        <span className="font-mono font-bold text-slate-900">{activeBillSplit} ways</span>
-                        <button onClick={() => setActiveBillSplit(s => s + 1)} className="px-2 py-0.5 bg-white border border-slate-200 rounded text-xs cursor-pointer">+</button>
+              {/* Scrollable Product Grid / Compact List */}
+              {filteredMenuItems.length === 0 ? (
+                <div className="wms-card p-10 text-center space-y-2">
+                  <p className="text-sm font-bold text-slate-700">No products match your filter</p>
+                  <p className="text-xs text-slate-500">Try clearing the search query or switching category.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPosSearchTerm('');
+                      setPosSelectedCategory('All');
+                    }}
+                    className="mt-2 px-4 py-1.5 rounded-full bg-[#2563EB] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : posViewMode === 'grid' ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5 max-h-[calc(100vh-290px)] overflow-y-auto pr-1">
+                  {filteredMenuItems.map((item) => (
+                    <div
+                      key={item.id}
+                      onClick={() => handleQuickAddToPOSCart(item)}
+                      className={`wms-card p-3.5 cursor-pointer hover:border-[#2563EB] hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[126px] group ${
+                        !item.isAvailable ? 'opacity-50 grayscale pointer-events-none' : ''
+                      }`}
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between items-start gap-1">
+                          <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full truncate">
+                            {item.itemCode || `SKU-${item.id}`}
+                          </span>
+                          {((item.addons && item.addons.length > 0) ||
+                            (item.variants && item.variants.length > 0)) && (
+                            <span className="text-[9px] bg-[#DBEAFE] text-[#1D4ED8] font-bold px-1.5 py-0.5 rounded-full border border-[#BFDBFE] shrink-0">
+                              +Variants
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="font-bold text-xs text-[#0F172A] leading-snug line-clamp-2 group-hover:text-[#2563EB] transition-colors">
+                          {item.name}
+                        </h4>
+                        <p className="text-[10px] text-slate-500 truncate">{item.category}</p>
+                      </div>
+                      <div className="flex justify-between items-center pt-2 mt-2 border-t border-slate-100">
+                        <span className="text-sm text-[#1D4ED8] font-extrabold">₹{item.price}</span>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            item.isAvailable
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-rose-50 text-rose-700 border border-rose-200'
+                          }`}
+                        >
+                          {item.isAvailable ? '+ Add' : 'Out'}
+                        </span>
                       </div>
                     </div>
-                    {activeBillSplit > 1 && (
-                      <p className="text-[10px] font-mono text-orange-500 text-right">
-                        ₹{(posCartSubtotal / activeBillSplit).toFixed(1)} per share.
-                      </p>
+                  ))}
+                </div>
+              ) : (
+                <div className="wms-card max-h-[calc(100vh-290px)] overflow-y-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr>
+                        <th className="w-12 text-center">#</th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th className="text-right">Price</th>
+                        <th className="text-right">Add</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredMenuItems.map((item, idx) => (
+                        <tr
+                          key={item.id}
+                          onClick={() => item.isAvailable && handleQuickAddToPOSCart(item)}
+                          className={`${
+                            item.isAvailable
+                              ? 'cursor-pointer'
+                              : 'opacity-50 pointer-events-none'
+                          }`}
+                        >
+                          <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
+                          <td className="font-bold text-slate-900">{item.name}</td>
+                          <td className="text-slate-500 font-semibold">
+                            {item.itemCode || `SKU-${item.id}`}
+                          </td>
+                          <td className="text-slate-600">{item.category}</td>
+                          <td className="text-right font-extrabold text-[#1D4ED8]">₹{item.price}</td>
+                          <td className="text-right">
+                            <button
+                              type="button"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1D4ED8] hover:bg-[#2563EB] hover:text-white font-bold text-[11px] cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" /> Add
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            {/* POS Right Panel: Sticky Live Cart & Checkout */}
+            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
+              <div className="wms-card flex flex-col justify-between">
+                <div className="wms-card-header flex justify-between items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    <ShoppingCart className="w-4 h-4 text-[#2563EB]" />
+                    <p className="font-bold text-sm text-[#0F172A]">Active POS Cart</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] px-2.5 py-0.5 rounded-full">
+                      #{orders.length + 1001}
+                    </span>
+                    {posCart.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setPosCart([])}
+                        title="Clear Cart"
+                        className="p-1 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-4 space-y-4">
+                  <form id="pos-billing-form" onSubmit={handlePOSOrderSubmit} className="grid grid-cols-2 gap-2.5">
+                    <div className="col-span-2">
+                      <label>Customer Name</label>
+                      <input
+                        type="text"
+                        placeholder="Walk-in Customer / Member name"
+                        value={posCustomerName}
+                        onChange={(e) => setPosCustomerName(e.target.value)}
+                        className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label>Mobile Phone</label>
+                      <input
+                        type="tel"
+                        placeholder="Customer mobile"
+                        value={posCustomerPhone}
+                        onChange={(e) => setPosCustomerPhone(e.target.value)}
+                        className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label>Channel</label>
+                      <select
+                        value={posOrderType}
+                        onChange={(e) => setPosOrderType(e.target.value as any)}
+                        className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 cursor-pointer"
+                      >
+                        <option value="Dine In">Walk-In Counter</option>
+                        <option value="Take Away">In-Store Pickup</option>
+                        <option value="Delivery">Home Delivery</option>
+                      </select>
+                    </div>
+                  </form>
+
+                  {/* Cart Items List */}
+                  <div className="space-y-2.5 pt-3 border-t border-slate-100 max-h-[260px] overflow-y-auto pr-1">
+                    {posCart.length === 0 ? (
+                      <div className="text-center py-8 text-slate-400 text-xs">
+                        POS cart empty. Scan a barcode or tap products on the left to add.
+                      </div>
+                    ) : (
+                      posCart.map((item, idx) => {
+                        const unitPrice = getPOSItemUnitPrice(item);
+                        return (
+                          <div key={item.id || idx} className="space-y-1.5 border-b border-slate-100 pb-2.5 text-xs">
+                            <div className="flex justify-between items-start gap-2">
+                              <div className="space-y-0.5 min-w-0 flex-1">
+                                <p className="font-bold text-slate-900 truncate">{item.menuItem.name}</p>
+                                {item.selectedVariant && (
+                                  <p className="text-[10px] text-amber-700 font-medium">
+                                    Variant: {item.selectedVariant.name} (+₹{item.selectedVariant.price})
+                                  </p>
+                                )}
+                                {item.selectedAddons && item.selectedAddons.length > 0 && (
+                                  <p className="text-[10px] text-blue-600 leading-snug">
+                                    + Addons: {item.selectedAddons.map(a => `${a.name} (+₹${a.price})`).join(', ')}
+                                  </p>
+                                )}
+                                <p className="text-[10px] text-slate-500">₹{unitPrice} each</p>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
+                                  <button type="button" onClick={() => handlePOSCartQuantity(idx, -1)} className="px-2 py-0.5 text-slate-600 hover:bg-slate-200 cursor-pointer font-bold">-</button>
+                                  <span className="font-bold px-2 text-[11px] text-slate-900">{item.quantity}</span>
+                                  <button type="button" onClick={() => handlePOSCartQuantity(idx, 1)} className="px-2 py-0.5 text-slate-600 hover:bg-slate-200 cursor-pointer font-bold">+</button>
+                                </div>
+                                <span className="font-extrabold text-[#0F172A] w-14 text-right">₹{unitPrice * item.quantity}</span>
+                              </div>
+                            </div>
+                            <div className="relative">
+                              <MessageSquare className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                              <input
+                                type="text"
+                                value={item.notes || ''}
+                                onChange={(e) => handlePOSCartNotes(idx, e.target.value)}
+                                aria-label={`Remark for ${item.menuItem.name}`}
+                                placeholder="Item remark (gift wrap, serial #, warranty)..."
+                                className="w-full pl-7 pr-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-800 placeholder:text-slate-400"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })
                     )}
                   </div>
 
-                  <div className="space-y-1 text-xs font-mono text-slate-500">
-                    <div className="flex justify-between"><span>Cart Subtotal:</span> <span className="font-bold text-slate-900">₹{posCartSubtotal}</span></div>
-                    <div className="flex justify-between"><span>GST CGST+SGST ({gstRate}%):</span> <span className="font-bold text-slate-900">₹{Math.round(posCartSubtotal * (gstRate / 100) * 100) / 100}</span></div>
-                    <div className="flex justify-between items-center">
-                      <span>Operator Discount:</span> 
-                      <input 
-                        type="number" 
-                        value={posDiscount}
-                        onChange={(e) => setPosDiscount(parseInt(e.target.value) || 0)}
-                        className="w-16 px-1 py-0.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 text-right font-mono"
-                      />
-                    </div>
-                    <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
-                      <span>Bill Final Net:</span>
-                      <span className="text-orange-500 font-bold">
-                        ₹{Math.max(0, posCartSubtotal + Math.round(posCartSubtotal * (gstRate / 100) * 100) / 100 - posDiscount)}
-                      </span>
-                    </div>
-                  </div>
+                  {/* Calculations & Submit button */}
+                  {posCart.length > 0 && (
+                    <div className="space-y-3 pt-3 border-t border-slate-100">
+                      <div className="bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl flex justify-between items-center text-xs">
+                        <span className="text-slate-600 font-semibold">Split Payment:</span>
+                        <div className="flex items-center gap-2">
+                          <button type="button" onClick={() => setActiveBillSplit(s => Math.max(1, s - 1))} className="px-2 py-0.5 bg-white border border-slate-200 rounded text-xs cursor-pointer font-bold">-</button>
+                          <span className="font-bold text-slate-900">{activeBillSplit} ways</span>
+                          <button type="button" onClick={() => setActiveBillSplit(s => s + 1)} className="px-2 py-0.5 bg-white border border-slate-200 rounded text-xs cursor-pointer font-bold">+</button>
+                        </div>
+                      </div>
+                      {activeBillSplit > 1 && (
+                        <p className="text-[11px] font-bold text-[#2563EB] text-right">
+                          ₹{(posCartSubtotal / activeBillSplit).toFixed(1)} per share
+                        </p>
+                      )}
 
-                  <div className="grid grid-cols-3 gap-2">
-                    <select 
-                      value={posPaymentMode} 
-                      onChange={(e) => setPosPaymentMode(e.target.value as any)}
-                      className="col-span-1 px-2 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[10px] uppercase font-mono font-bold text-slate-900 cursor-pointer"
-                    >
-                      <option value="UPI">UPI Sync</option>
-                      <option value="Card">Card Tap</option>
-                      <option value="Cash on Delivery">Cash Drawer</option>
-                    </select>
-                    <button 
-                      type="submit"
-                      form="pos-billing-form"
-                      className="col-span-2 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs transition-all shadow-lg flex items-center justify-center gap-1 cursor-pointer"
-                    >
-                      <Printer className="w-4 h-4" /> Billed &amp; Print GST Bill
-                    </button>
-                  </div>
+                      <div className="space-y-1.5 text-xs text-slate-600">
+                        <div className="flex justify-between"><span>Cart Subtotal:</span> <span className="font-bold text-slate-900">₹{posCartSubtotal}</span></div>
+                        <div className="flex justify-between"><span>GST CGST+SGST ({gstRate}%):</span> <span className="font-bold text-slate-900">₹{Math.round(posCartSubtotal * (gstRate / 100) * 100) / 100}</span></div>
+                        <div className="flex justify-between items-center">
+                          <span>Operator Discount:</span>
+                          <input
+                            type="number"
+                            value={posDiscount}
+                            onChange={(e) => setPosDiscount(parseInt(e.target.value) || 0)}
+                            className="w-20 px-2 py-1 bg-slate-50 border border-slate-200 text-xs text-slate-900 text-right font-bold"
+                          />
+                        </div>
+                        <div className="flex justify-between items-center text-sm font-extrabold text-[#0F172A] px-3 py-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] mt-1">
+                          <span>Bill Final Net:</span>
+                          <span className="text-base text-[#1D4ED8]">
+                            ₹{Math.max(0, posCartSubtotal + Math.round(posCartSubtotal * (gstRate / 100) * 100) / 100 - posDiscount)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 pt-1">
+                        <select
+                          value={posPaymentMode}
+                          onChange={(e) => setPosPaymentMode(e.target.value as any)}
+                          className="col-span-1 px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-900 cursor-pointer"
+                        >
+                          <option value="UPI">UPI Sync</option>
+                          <option value="Card">Card Tap</option>
+                          <option value="Cash on Delivery">Cash Drawer</option>
+                        </select>
+                        <button
+                          type="submit"
+                          form="pos-billing-form"
+                          className="col-span-2 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold rounded-xl text-xs transition-all shadow-[0_6px_18px_-4px_rgba(37,99,235,0.48)] flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Printer className="w-4 h-4" /> Billed &amp; Print GST Bill
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>
@@ -493,54 +688,70 @@ export default function POSFeature() {
           2. FULFILLMENT & DISPATCH QUEUE VIEW
          ---------------------------------------------------- */}
       {isOrdersView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Order Fulfillment &amp; Dispatch Queue</h2>
-            <p className="text-slate-500 text-xs">Pick, pack, and dispatch pending online and store pickup orders</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <ReceiptText className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Order Fulfillment &amp; Dispatch Queue</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Pick, pack, and dispatch pending online and store pickup orders</p>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {orders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').map((order) => (
-              <div key={order.id} className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <span className="font-mono text-[10px] bg-orange-500/15 text-orange-500 font-bold px-2 py-0.5 rounded">
-                      {order.orderType === 'Dine In' ? 'Counter' : order.orderType === 'Take Away' ? 'Store Pickup' : 'Delivery'} • {order.id}
+              <div key={order.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-16px_rgba(15,23,42,0.22)] transition-all">
+                <div
+                  className="px-5 py-3.5 border-b border-slate-200 flex justify-between items-start gap-2"
+                  style={{ background: 'linear-gradient(90deg, #F8FAFC 0%, #EFF6FF 100%)' }}
+                >
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8]">
+                      {order.orderType === 'Dine In' ? 'Counter' : order.orderType === 'Take Away' ? 'Store Pickup' : 'Delivery'} &bull; {order.id}
                     </span>
-                    <h3 className="font-bold text-slate-900 text-sm mt-2">{order.customerName}</h3>
-                    {order.customerAddress && <p className="text-[10px] font-mono text-slate-500 line-clamp-1">{order.customerAddress}</p>}
+                    <h3 className="font-extrabold text-[#0F172A] text-sm mt-2 truncate">{order.customerName}</h3>
+                    {order.customerAddress && <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{order.customerAddress}</p>}
                   </div>
-                  <span className="text-xs font-mono font-bold text-orange-500">{order.status}</span>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white border border-blue-200 text-[#2563EB] shrink-0">
+                    {order.status}
+                  </span>
                 </div>
 
-                <div className="border-t border-b border-slate-200 py-3 space-y-1.5">
-                  {order.items.map((i, idx) => {
-                    const variantPrice = i.selectedVariant ? i.selectedVariant.price : 0;
-                    const addonsTotal = (i.selectedAddons || []).reduce((sum, a) => sum + a.price, 0);
-                    const lineUnitPrice = i.menuItem.price + variantPrice + addonsTotal;
-                    return (
-                      <div key={idx} className="flex justify-between items-start text-xs text-slate-700">
-                        <div className="space-y-0.5 max-w-[200px]">
-                          <p className="font-semibold text-slate-900">{i.menuItem.name} x{i.quantity}</p>
-                          {i.selectedVariant && (
-                            <p className="text-[10px] text-amber-700 font-mono">Variant: {i.selectedVariant.name}</p>
-                          )}
-                          {i.selectedAddons && i.selectedAddons.length > 0 && (
-                            <p className="text-[10px] text-orange-600 font-mono">
-                              + Addons: {i.selectedAddons.map(a => `${a.name} (+₹${a.price})`).join(', ')}
-                            </p>
-                          )}
-                          {i.notes && (
-                            <p className="text-[10px] text-zinc-600 italic">Remark: {i.notes}</p>
-                          )}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    {order.items.map((i, idx) => {
+                      const variantPrice = i.selectedVariant ? i.selectedVariant.price : 0;
+                      const addonsTotal = (i.selectedAddons || []).reduce((sum, a) => sum + a.price, 0);
+                      const lineUnitPrice = i.menuItem.price + variantPrice + addonsTotal;
+                      return (
+                        <div key={idx} className="flex justify-between items-start text-xs text-slate-700 pb-1.5 border-b border-slate-100 last:border-b-0 last:pb-0">
+                          <div className="space-y-0.5 max-w-[210px]">
+                            <p className="font-semibold text-slate-900">{i.menuItem.name} &times;{i.quantity}</p>
+                            {i.selectedVariant && (
+                              <p className="text-[10px] text-amber-700 font-medium">Variant: {i.selectedVariant.name}</p>
+                            )}
+                            {i.selectedAddons && i.selectedAddons.length > 0 && (
+                              <p className="text-[10px] text-blue-600 font-medium">
+                                + Addons: {i.selectedAddons.map(a => `${a.name} (+₹${a.price})`).join(', ')}
+                              </p>
+                            )}
+                            {i.notes && (
+                              <p className="text-[10px] text-slate-500 italic">Remark: {i.notes}</p>
+                            )}
+                          </div>
+                          <span className="font-bold text-slate-800">₹{lineUnitPrice * i.quantity}</span>
                         </div>
-                        <span className="font-mono text-slate-500">₹{lineUnitPrice * i.quantity}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                    {order.items.length === 0 && (
+                      <p className="text-xs text-slate-400 italic py-2 text-center">No line items recorded</p>
+                    )}
+                  </div>
 
-                <div className="flex flex-col gap-2 pt-1">
+                  <div className="flex flex-col gap-2 pt-3 border-t border-slate-100">
                   <div className="flex gap-2">
                     <button 
                       onClick={() => {
@@ -556,7 +767,7 @@ export default function POSFeature() {
                         updateOrderStatus(order.id, 'Ready');
                         showAlert(`Order ${order.id} is marked READY for Pickup / Dispatch`);
                       }}
-                      className="flex-grow py-2 bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-bold rounded-lg transition-all cursor-pointer"
+                      className="flex-grow py-2 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-lg transition-all cursor-pointer"
                     >
                       Ready / Dispatched
                     </button>
@@ -577,10 +788,11 @@ export default function POSFeature() {
                         updateOrderStatus(order.id, 'Cancelled');
                         showAlert(`Order ${order.id} has been CANCELLED`);
                       }}
-                      className="py-2 px-3 bg-red-50 hover:bg-red-600 text-red-600 rounded-lg text-[10px] font-bold transition-all cursor-pointer"
+                      className="py-2 px-3 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 rounded-lg text-[10px] font-bold transition-all cursor-pointer"
                     >
                       Cancel Order
                     </button>
+                  </div>
                   </div>
                 </div>
               </div>
@@ -598,17 +810,25 @@ export default function POSFeature() {
           3. HISTORIC ORDERS LEDGER VIEW
          ---------------------------------------------------- */}
       {isHistoryView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Interactive Orders Ledger</h2>
-            <p className="text-slate-500 text-xs">Comprehensive log of all completed, pending and cancelled retail transactions in StoreDB</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <ReceiptText className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Interactive Orders Ledger</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Comprehensive log of all completed, pending and cancelled retail transactions in StoreDB</p>
+              </div>
+            </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="wms-card">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Order Details</th>
                     <th className="p-4">Customer Details</th>
                     <th className="p-4">Method &amp; Type</th>
@@ -618,8 +838,9 @@ export default function POSFeature() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-xs">
-                  {orders.map((order) => (
+                  {orders.map((order, idx) => (
                     <tr key={order.id} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4">
                         <p className="font-bold text-slate-900 font-mono">{order.id}</p>
                         <p className="text-[10px] text-slate-500">{new Date(order.createdAt).toLocaleTimeString()}</p>
@@ -632,17 +853,17 @@ export default function POSFeature() {
                         {order.orderType} • {order.paymentMode}
                       </td>
                       <td className="p-4">
-                        <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${order.status === 'Delivered' ? 'bg-emerald-500/10 text-emerald-500' : order.status === 'Cancelled' ? 'bg-red-500/10 text-red-500' : 'bg-orange-500/10 text-orange-500'}`}>
+                        <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${order.status === 'Delivered' ? 'bg-emerald-500/10 text-emerald-500' : order.status === 'Cancelled' ? 'bg-red-500/10 text-red-500' : 'bg-blue-500/10 text-blue-500'}`}>
                           {order.status}
                         </span>
                       </td>
-                      <td className="p-4 font-mono font-bold text-orange-500">
+                      <td className="p-4 font-mono font-bold text-blue-500">
                         ₹{order.total}
                       </td>
                       <td className="p-4 text-center">
                         <button 
                           onClick={() => setActiveReceiptOrder(order)}
-                          className="p-2 bg-slate-100 hover:bg-orange-600 text-slate-700 hover:text-white rounded-lg transition-all cursor-pointer"
+                          className="p-2 bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white rounded-lg transition-all cursor-pointer"
                         >
                           <ReceiptText className="w-4 h-4" />
                         </button>
@@ -651,7 +872,7 @@ export default function POSFeature() {
                   ))}
                   {orders.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="p-8 text-center text-slate-500 font-mono">
+                      <td colSpan={7} className="p-8 text-center text-slate-500 font-mono">
                         No invoices registered in system ledger.
                       </td>
                     </tr>
@@ -667,20 +888,28 @@ export default function POSFeature() {
           4. RETURNS, EXCHANGES & REFUNDS VIEW
          ---------------------------------------------------- */}
       {isReturnsView && (
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-2xl font-black text-slate-900">Returns, Exchanges &amp; Refunds</h2>
-            <p className="text-slate-500 text-xs">Process product returns, item exchanges, billing reversals, and refund authorizations</p>
+        <div className="space-y-5">
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Printer className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Returns, Exchanges &amp; Refunds</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Process product returns, item exchanges, billing reversals, and refund authorizations</p>
+              </div>
+            </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <div className="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-              <span className="text-xs font-mono font-bold text-slate-500 uppercase font-bold">Invoiced bills ledger</span>
+          <div className="wms-card">
+            <div className="wms-card-header flex justify-between items-center">
+              <span className="text-xs font-bold text-[#0F172A] uppercase">Invoiced Bills Ledger</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Invoice Code</th>
                     <th className="p-4">Customer</th>
                     <th className="p-4">Paid Amount</th>
@@ -690,11 +919,12 @@ export default function POSFeature() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-xs">
-                  {orders.map((order) => (
+                  {orders.map((order, idx) => (
                     <tr key={order.id} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4 font-mono font-bold text-slate-900">{order.id}</td>
                       <td className="p-4 text-slate-700 font-semibold">{order.customerName}</td>
-                      <td className="p-4 font-mono text-orange-500 font-bold">₹{order.total}</td>
+                      <td className="p-4 font-mono text-blue-500 font-bold">₹{order.total}</td>
                       <td className="p-4">
                         <select
                           value={returnReasons[order.id] || 'Defective / Damaged'}
@@ -720,7 +950,7 @@ export default function POSFeature() {
                                 const reason = returnReasons[order.id] || 'Size / Variant Exchange';
                                 showAlert(`Exchange logged for ${order.id} (${reason})`);
                               }}
-                              className="px-3 py-1.5 bg-amber-50 hover:bg-amber-600 text-amber-700 rounded-lg text-[10px] transition-all font-mono font-bold cursor-pointer"
+                              className="px-3 py-1.5 bg-amber-50 hover:bg-amber-600 text-amber-700 hover:text-white border border-amber-200 rounded-lg text-[10px] transition-all font-mono font-bold cursor-pointer"
                             >
                               Log Exchange
                             </button>
@@ -744,7 +974,7 @@ export default function POSFeature() {
                   ))}
                   {orders.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="p-8 text-center text-slate-500 font-mono">
+                      <td colSpan={7} className="p-8 text-center text-slate-500 font-mono">
                         No transactions registered to refund.
                       </td>
                     </tr>
@@ -758,17 +988,17 @@ export default function POSFeature() {
 
       {/* POS Add-ons Customization Dialog Overlay */}
       {posCustomizingItem && (
-        <div className="fixed inset-0 bg-white backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white text-slate-900 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-6 border border-slate-200 animate-fade-in">
             <div className="flex justify-between items-start border-b border-slate-200 pb-4">
               <div>
-                <span className="text-[10px] font-mono text-orange-500 font-bold uppercase">Select Product Variant &amp; Options</span>
+                <span className="text-[10px] font-mono text-blue-500 font-bold uppercase">Select Product Variant &amp; Options</span>
                 <h3 className="font-display font-bold text-lg text-slate-900">{posCustomizingItem.name}</h3>
                 <p className="text-xs text-slate-500 mt-0.5 font-mono">Base Price: ₹{posCustomizingItem.price}</p>
               </div>
               <button 
                 onClick={() => setPosCustomizingItem(null)}
-                className="text-slate-500 hover:text-white p-1 rounded-lg cursor-pointer"
+                className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 p-1 rounded-lg cursor-pointer"
               >
                 ✕
               </button>
@@ -783,11 +1013,11 @@ export default function POSFeature() {
                     <div 
                       key={v.name}
                       onClick={() => setPosCustomVariant(v)}
-                      className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-all ${posCustomVariant?.name === v.name ? 'border-orange-500 bg-orange-500/10 text-white font-bold' : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-200'}`}
+                      className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-all ${posCustomVariant?.name === v.name ? 'border-[#2563EB] bg-blue-50 text-[#1D4ED8] font-bold' : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300'}`}
                     >
                       <div className="flex justify-between items-center">
                         <span>{v.name}</span>
-                        <span className="font-mono text-orange-600">+₹{v.price}</span>
+                        <span className="font-mono text-blue-600">+₹{v.price}</span>
                       </div>
                     </div>
                   ))}
@@ -806,13 +1036,13 @@ export default function POSFeature() {
                       <div 
                         key={addon.name}
                         onClick={() => handlePOSAddonToggle(addon)}
-                        className={`p-3 rounded-xl border flex justify-between items-center cursor-pointer transition-all ${isChecked ? 'bg-orange-500/10 border-orange-500 text-orange-700 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-200'}`}
+                        className={`p-3 rounded-xl border flex justify-between items-center cursor-pointer transition-all ${isChecked ? 'bg-blue-500/10 border-blue-500 text-blue-700 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-200'}`}
                       >
                         <div className="flex items-center gap-2">
-                          <input type="checkbox" checked={isChecked} onChange={() => {}} className="accent-orange-500 rounded cursor-pointer" />
+                          <input type="checkbox" checked={isChecked} onChange={() => {}} className="accent-blue-500 rounded cursor-pointer" />
                           <span className="font-medium text-xs">{addon.name}</span>
                         </div>
-                        <span className="font-mono text-xs text-orange-600">+₹{addon.price}</span>
+                        <span className="font-mono text-xs text-blue-600">+₹{addon.price}</span>
                       </div>
                     );
                   })}
@@ -830,7 +1060,7 @@ export default function POSFeature() {
                 value={posCustomNotes}
                 onChange={(e) => setPosCustomNotes(e.target.value)}
                 placeholder="e.g. Gift wrap, serial number, warranty check..."
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:border-orange-500 focus:bg-white rounded-xl text-xs text-slate-900 focus:outline-none"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-white rounded-xl text-xs text-slate-900 focus:outline-none"
               />
             </div>
 
@@ -838,7 +1068,7 @@ export default function POSFeature() {
             <div className="flex items-center justify-between pt-4 border-t border-slate-200">
               <div>
                 <p className="text-[10px] font-mono uppercase text-slate-500">Item Unit Net</p>
-                <p className="text-lg font-bold font-mono text-orange-500">
+                <p className="text-lg font-bold font-mono text-blue-500">
                   ₹{(posCustomizingItem.price + (posCustomVariant?.price || 0) + posCustomAddons.reduce((s, a) => s + a.price, 0)) * posCustomQuantity}
                 </p>
               </div>
@@ -858,7 +1088,7 @@ export default function POSFeature() {
               </button>
               <button 
                 onClick={handleConfirmAddCustomizedToPOSCart}
-                className="w-2/3 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-2/3 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 Add to Billing Ticket
               </button>
@@ -920,7 +1150,7 @@ export default function POSFeature() {
               <p>Subtotal: ₹{activeReceiptOrder.subtotal}</p>
               <p>GST ({gstRate}%): ₹{activeReceiptOrder.gst}</p>
               {activeReceiptOrder.couponDiscount > 0 && <p className="text-red-600">Discount: -₹{activeReceiptOrder.couponDiscount}</p>}
-              <p className="font-bold text-sm pt-2 border-t border-dashed border-stone-200 text-orange-600">GRAND TOTAL: ₹{activeReceiptOrder.total}</p>
+              <p className="font-bold text-sm pt-2 border-t border-dashed border-stone-200 text-blue-600">GRAND TOTAL: ₹{activeReceiptOrder.total}</p>
             </div>
 
             <div className="text-center font-mono text-[10px] text-stone-400">
@@ -931,7 +1161,7 @@ export default function POSFeature() {
             <div className="flex gap-2">
               <button
                 onClick={() => window.print()}
-                className="w-1/2 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" /> Print Receipt
               </button>

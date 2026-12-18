@@ -230,7 +230,7 @@ export default function MenuFeature() {
     <div className="space-y-6 animate-fade-in relative">
       
       {alertMsg && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-orange-600 text-white px-6 py-3 rounded-full shadow-2xl border border-orange-500 font-semibold text-sm">
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-blue-600 text-white px-6 py-3 rounded-full shadow-2xl border border-blue-500 font-semibold text-sm">
           {alertMsg}
         </div>
       )}
@@ -240,15 +240,20 @@ export default function MenuFeature() {
          ---------------------------------------------------- */}
       {!isAddonsView && !isCategoriesView && !isVariantsView && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Product Catalog &amp; Availability</h2>
-              <p className="text-slate-500 text-xs">Manage store products, SKUs, variant pricing, and live stock availability</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Layers className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Product Catalog &amp; Availability</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Manage store products, SKUs, variant pricing, and live stock availability</p>
+              </div>
             </div>
             {canManageCatalog && (
               <button 
                 onClick={() => setIsAddMenuOpen(true)}
-                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
               >
                 <Plus className="w-4 h-4" /> Add Product SKU
               </button>
@@ -258,7 +263,7 @@ export default function MenuFeature() {
           {isAddMenuOpen && (
             <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg animate-scale-up">
               <form onSubmit={handleAddMenuSubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-500 uppercase font-bold">New Product Specs</p>
+                <p className="text-xs font-mono text-blue-500 uppercase font-bold">New Product Specs</p>
                 <div className="grid grid-cols-2 gap-4 text-slate-900">
                   <input 
                     type="text" 
@@ -304,17 +309,17 @@ export default function MenuFeature() {
                 />
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setIsAddMenuOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                  <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold cursor-pointer text-white">Add Product</button>
+                  <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold cursor-pointer text-white">Add Product</button>
                 </div>
               </form>
             </div>
           )}
 
           {editingMenuItem && (
-            <div className="bg-white border border-orange-500/50 p-6 rounded-2xl max-w-lg animate-scale-up my-4 shadow-2xl">
+            <div className="bg-white border border-blue-500/50 p-6 rounded-2xl max-w-lg animate-scale-up my-4 shadow-2xl">
               <form onSubmit={handleEditMenuSubmit} className="space-y-4">
                 <div className="flex justify-between items-center border-b border-slate-200 pb-2">
-                  <p className="text-xs font-mono text-orange-500 uppercase font-bold flex items-center gap-1.5">
+                  <p className="text-xs font-mono text-blue-500 uppercase font-bold flex items-center gap-1.5">
                     <Edit className="w-4 h-4" /> Edit Product Specs (ID: {editingMenuItem.id})
                   </p>
                   <button 
@@ -334,7 +339,7 @@ export default function MenuFeature() {
                       placeholder="Product Name"
                       value={editMenuName}
                       onChange={(e) => setEditMenuName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
@@ -345,7 +350,7 @@ export default function MenuFeature() {
                       placeholder="Price (₹)"
                       value={editMenuPrice}
                       onChange={(e) => setEditMenuPrice(parseInt(e.target.value) || 0)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -355,7 +360,7 @@ export default function MenuFeature() {
                     <select 
                       value={editMenuCategory} 
                       onChange={(e) => setEditMenuCategory(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl cursor-pointer focus:outline-none focus:border-orange-500 text-slate-900"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl cursor-pointer focus:outline-none focus:border-blue-500 text-slate-900"
                     >
                       {categories.map((cat) => (
                         <option key={cat.id} value={cat.name}>{cat.name}</option>
@@ -369,7 +374,7 @@ export default function MenuFeature() {
                       placeholder="SKU-101"
                       value={editMenuSku}
                       onChange={(e) => setEditMenuSku(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900 font-mono"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900 font-mono"
                     />
                   </div>
                 </div>
@@ -380,7 +385,7 @@ export default function MenuFeature() {
                     placeholder="https://images.unsplash.com/..."
                     value={editMenuImage}
                     onChange={(e) => setEditMenuImage(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div>
@@ -390,7 +395,7 @@ export default function MenuFeature() {
                     value={editMenuDescription}
                     onChange={(e) => setEditMenuDescription(e.target.value)}
                     rows={2}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-orange-500 text-slate-900"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none focus:border-blue-500 text-slate-900"
                   />
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
@@ -403,7 +408,7 @@ export default function MenuFeature() {
                   </button>
                   <button 
                     type="submit" 
-                    className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 rounded-lg text-xs font-bold cursor-pointer text-white flex items-center gap-1 transition-all"
+                    className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-lg text-xs font-bold cursor-pointer text-white flex items-center gap-1 transition-all"
                   >
                     <Check className="w-3.5 h-3.5" /> Save Changes
                   </button>
@@ -417,6 +422,7 @@ export default function MenuFeature() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Product Details</th>
                     <th className="p-4">Category</th>
                     <th className="p-4">SKU / Code</th>
@@ -426,8 +432,9 @@ export default function MenuFeature() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 text-xs">
-                  {menuItems.map((item) => (
+                  {menuItems.map((item, idx) => (
                     <tr key={item.id} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4 flex items-center gap-3">
                         <img src={item.image} alt={item.name} className="w-10 h-10 rounded-lg object-cover bg-slate-100" />
                         <div>
@@ -460,7 +467,7 @@ export default function MenuFeature() {
                           <div className="flex items-center justify-center gap-2">
                             <button 
                               onClick={() => startEditMenuItem(item)}
-                              className="px-2.5 py-1 bg-slate-100 hover:bg-orange-600/20 hover:text-orange-600 text-slate-700 rounded-lg text-xs font-medium flex items-center gap-1 cursor-pointer transition-all border border-slate-200"
+                              className="px-2.5 py-1 bg-slate-100 hover:bg-blue-600/20 hover:text-blue-600 text-slate-700 rounded-lg text-xs font-medium flex items-center gap-1 cursor-pointer transition-all border border-slate-200"
                               title="Edit Product Specs"
                             >
                               <Edit className="w-3.5 h-3.5" /> Edit
@@ -491,17 +498,22 @@ export default function MenuFeature() {
          ---------------------------------------------------- */}
       {isAddonsView && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Product Bundles &amp; Add-ons</h2>
-              <p className="text-slate-500 text-xs">Configure optional accessories, gift wrapping, extended warranties, and bundle extras</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Sparkles className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Product Bundles &amp; Add-ons</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure optional accessories, gift wrapping, extended warranties, and bundle extras</p>
+              </div>
             </div>
             <button 
               onClick={() => {
                 if (menuItems.length > 0) setAddonTargetItemId(menuItems[0].id);
                 setIsAddAddonOpen(true);
               }}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" /> Add Product Add-on
             </button>
@@ -510,7 +522,7 @@ export default function MenuFeature() {
           {isAddAddonOpen && (
             <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg animate-scale-up">
               <form onSubmit={handleAddAddonSubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-500 uppercase font-bold">New Addon Option</p>
+                <p className="text-xs font-mono text-blue-500 uppercase font-bold">New Addon Option</p>
                 <div className="space-y-2">
                   <label className="text-[10px] font-mono text-slate-500 uppercase">Target Product</label>
                   <select 
@@ -549,7 +561,7 @@ export default function MenuFeature() {
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setIsAddAddonOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                  <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save Addon</button>
+                  <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save Addon</button>
                 </div>
               </form>
             </div>
@@ -563,6 +575,7 @@ export default function MenuFeature() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Product Source</th>
                     <th className="p-4">Add-on Item</th>
                     <th className="p-4">Add-on Charge</th>
@@ -579,9 +592,10 @@ export default function MenuFeature() {
                     }))
                   ).map((entry, idx) => (
                     <tr key={idx} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4 font-bold text-slate-900">{entry.itemName}</td>
                       <td className="p-4 text-slate-700 font-mono">{entry.addonName}</td>
-                      <td className="p-4 font-mono text-orange-500 font-bold">+₹{entry.addonPrice}</td>
+                      <td className="p-4 font-mono text-blue-500 font-bold">+₹{entry.addonPrice}</td>
                       <td className="p-4 text-right">
                         <button 
                           onClick={() => handleRemoveAddon(entry.itemId, entry.addonName)}
@@ -594,7 +608,7 @@ export default function MenuFeature() {
                   ))}
                   {menuItems.every(m => m.addons.length === 0) && (
                     <tr>
-                      <td colSpan={4} className="p-8 text-center text-slate-500 font-mono">
+                      <td colSpan={5} className="p-8 text-center text-slate-500 font-mono">
                         No custom add-ons configured yet. Click &ldquo;Add Custom Addon&rdquo; above to link options!
                       </td>
                     </tr>
@@ -611,14 +625,19 @@ export default function MenuFeature() {
          ---------------------------------------------------- */}
       {isCategoriesView && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Product Categories Manager</h2>
-              <p className="text-slate-500 text-xs">Manage retail product categories stored directly in StoreDB</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <ListFilter className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Product Categories Manager</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Manage retail product categories stored directly in StoreDB</p>
+              </div>
             </div>
             <button 
               onClick={() => setIsAddCategoryOpen(true)}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" /> Add Category
             </button>
@@ -627,7 +646,7 @@ export default function MenuFeature() {
           {isAddCategoryOpen && (
             <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg animate-scale-up">
               <form onSubmit={handleAddCategorySubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-500 uppercase font-bold">New Category Specs</p>
+                <p className="text-xs font-mono text-blue-500 uppercase font-bold">New Category Specs</p>
                 <div className="space-y-2">
                   <input 
                     type="text" 
@@ -647,16 +666,16 @@ export default function MenuFeature() {
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setIsAddCategoryOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                  <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save to Database</button>
+                  <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save to Database</button>
                 </div>
               </form>
             </div>
           )}
 
           {editingCatId !== null && (
-            <div className="bg-white border border-orange-500/50 p-6 rounded-2xl max-w-lg animate-scale-up shadow-xl">
+            <div className="bg-white border border-blue-500/50 p-6 rounded-2xl max-w-lg animate-scale-up shadow-xl">
               <form onSubmit={handleEditCategorySubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-600 uppercase font-bold flex items-center gap-1.5">
+                <p className="text-xs font-mono text-blue-600 uppercase font-bold flex items-center gap-1.5">
                   <Edit className="w-3.5 h-3.5" /> Edit Category Specs
                 </p>
                 <div className="space-y-2">
@@ -668,7 +687,7 @@ export default function MenuFeature() {
                       placeholder="Category Name"
                       value={editCatName}
                       onChange={(e) => setEditCatName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none text-slate-900 focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none text-slate-900 focus:border-blue-500"
                     />
                   </div>
                   <div>
@@ -678,20 +697,20 @@ export default function MenuFeature() {
                       placeholder="Category Description"
                       value={editCatDesc}
                       onChange={(e) => setEditCatDesc(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none text-slate-900 focus:border-orange-500"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-none text-slate-900 focus:border-blue-500"
                     />
                   </div>
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setEditingCatId(null)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700 hover:bg-slate-200">Cancel</button>
-                  <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold cursor-pointer text-white hover:bg-orange-500">Update Database</button>
+                  <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold cursor-pointer text-white hover:bg-blue-500">Update Database</button>
                 </div>
               </form>
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map((catObj) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {categories.map((catObj, idx) => {
               const catName = typeof catObj === 'string' ? catObj : catObj.name;
               const catId = typeof catObj === 'string' ? catObj : catObj.id;
               const matchedItems = menuItems.filter(m => m.category.toLowerCase() === catName.toLowerCase());
@@ -699,45 +718,59 @@ export default function MenuFeature() {
               const avgPrice = matchedItems.length > 0 
                 ? Math.round(matchedItems.reduce((acc, current) => acc + current.price, 0) / matchedItems.length) 
                 : 0;
+              const tones = [
+                { top: 'border-t-[#2563EB]', sq: 'sq-blue' },
+                { top: 'border-t-[#10B981]', sq: 'sq-emerald' },
+                { top: 'border-t-[#F59E0B]', sq: 'sq-amber' },
+                { top: 'border-t-[#6366F1]', sq: 'sq-indigo' },
+                { top: 'border-t-[#06B6D4]', sq: 'sq-cyan' },
+              ];
+              const tone = tones[idx % tones.length];
 
               return (
-                <div key={catId} className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 flex flex-col justify-between hover:border-slate-200 transition-all">
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-start">
-                      <span className="p-2.5 bg-orange-600/10 text-orange-500 rounded-xl">
+                <div
+                  key={catId}
+                  className="bg-white border border-slate-200 p-5 rounded-2xl space-y-4 flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(15,23,42,0.16)] hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-18px_rgba(15,23,42,0.25)] transition-all"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex justify-between items-start gap-2">
+                      <span className={`wts-sq wts-sq-lg ${tone.sq}`}>
                         <Layers className="w-5 h-5" />
                       </span>
-                      <span className="font-mono text-[10px] uppercase font-black text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8]">
                         Database Live
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900">{catName}</h3>
+                      <h3 className="text-[1.05rem] font-extrabold text-[#0F172A] leading-snug">{catName}</h3>
                       {typeof catObj !== 'string' && catObj.description && (
-                        <p className="text-xs text-slate-500 mt-1">{catObj.description}</p>
+                        <p className="text-xs text-slate-500 mt-1 leading-relaxed">{catObj.description}</p>
                       )}
-                      <p className="text-[11px] font-mono text-slate-500 mt-2">
-                        {matchedItems.length} Total SKUs • {inStockCount} In Stock
+                      <p className="text-[11px] font-semibold text-slate-500 mt-2.5">
+                        {matchedItems.length} Total SKUs &bull; <span className="text-emerald-600">{inStockCount} In Stock</span>
                       </p>
                     </div>
                   </div>
-                  <div className="pt-3 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500 font-mono">
-                    <span>Average Rate: <strong className="text-slate-900">₹{avgPrice}</strong></span>
-                    <div className="flex items-center gap-2">
+                  <div className="pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                    <span>Average Rate: <strong className="text-[#0F172A] font-extrabold">₹{avgPrice}</strong></span>
+                    <div className="flex items-center gap-1.5">
                       <button 
                         onClick={() => startEditCategory(catObj)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-orange-600/20 hover:text-orange-600 text-slate-700 rounded text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-all"
+                        className="px-2.5 py-1 bg-blue-50 hover:bg-[#2563EB] text-[#1D4ED8] hover:text-white border border-blue-200 rounded-lg text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Edit className="w-3 h-3" /> Edit
                       </button>
                       <button 
-                        onClick={() => {
-                          if (confirm(`Are you sure you want to delete "${catName}"?`)) {
+                        onClick={async () => {
+                          const ok = window.BookFlowAlert
+                            ? await window.BookFlowAlert.confirm('Delete Category?', `Are you sure you want to delete "${catName}"?`, 'Yes, Delete')
+                            : confirm(`Are you sure you want to delete "${catName}"?`);
+                          if (ok) {
                             deleteCategory(catId);
                             showAlert(`Deleted category "${catName}"`);
                           }
                         }}
-                        className="px-2 py-1 bg-slate-100 hover:bg-red-600/20 text-red-600 hover:text-red-600 rounded text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-all"
+                        className="px-2.5 py-1 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 rounded-lg text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3 h-3" /> Delete
                       </button>
@@ -755,17 +788,22 @@ export default function MenuFeature() {
          ---------------------------------------------------- */}
       {isVariantsView && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-black text-slate-900">Product Size, Color &amp; Pack Variants</h2>
-              <p className="text-slate-500 text-xs">Configure size, color, or pack variants (e.g., Small, Large, Pack of 6) with incremental pricing</p>
+          <div className="pa-hero px-6 py-5 flex items-center justify-between gap-4 flex-wrap text-white">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-[46px] h-[46px] rounded-[14px] bg-white/16 border border-white/28 backdrop-blur-sm grid place-items-center shrink-0">
+                <Layers className="w-6 h-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[1.4rem] font-extrabold text-white leading-tight m-0">Product Size, Color &amp; Pack Variants</h2>
+                <p className="text-[0.87rem] text-white/85 font-medium mt-0.5 m-0">Configure size, color, or pack variants (e.g., Small, Large, Pack of 6) with incremental pricing</p>
+              </div>
             </div>
             <button 
               onClick={() => {
                 if (menuItems.length > 0) setVariantTargetItemId(menuItems[0].id);
                 setIsAddVariantOpen(true);
               }}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0D235C] hover:bg-[#EFF6FF] text-[0.83rem] font-bold shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35)] cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" /> Add Product Variant
             </button>
@@ -774,7 +812,7 @@ export default function MenuFeature() {
           {isAddVariantOpen && (
             <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-lg animate-scale-up">
               <form onSubmit={handleAddVariantSubmit} className="space-y-4">
-                <p className="text-xs font-mono text-orange-500 uppercase font-bold">New Pricing Variant</p>
+                <p className="text-xs font-mono text-blue-500 uppercase font-bold">New Pricing Variant</p>
                 <div className="space-y-2">
                   <label className="text-[10px] font-mono text-slate-500 uppercase">Target Product</label>
                   <select 
@@ -813,7 +851,7 @@ export default function MenuFeature() {
                 </div>
                 <div className="flex gap-3 justify-end pt-2">
                   <button type="button" onClick={() => setIsAddVariantOpen(false)} className="px-3 py-1.5 bg-slate-100 rounded-lg text-xs cursor-pointer text-slate-700">Cancel</button>
-                  <button type="submit" className="px-4 py-1.5 bg-orange-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save Variant</button>
+                  <button type="submit" className="px-4 py-1.5 bg-blue-600 rounded-lg text-xs font-bold cursor-pointer text-white">Save Variant</button>
                 </div>
               </form>
             </div>
@@ -827,6 +865,7 @@ export default function MenuFeature() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-[10px] font-mono uppercase text-slate-500">
+                    <th className="w-16 text-center">Sr. No</th>
                     <th className="p-4">Product Source</th>
                     <th className="p-4">Variant Name</th>
                     <th className="p-4">Incremental Cost</th>
@@ -845,9 +884,10 @@ export default function MenuFeature() {
                     }))
                   ).map((entry, idx) => (
                     <tr key={idx} className="hover:bg-slate-100 transition-all">
+                      <td className="text-center font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-4 font-bold text-slate-900">{entry.itemName}</td>
                       <td className="p-4 text-slate-700 font-mono">{entry.variantName}</td>
-                      <td className="p-4 font-mono text-orange-500 font-bold">+₹{entry.variantPrice}</td>
+                      <td className="p-4 font-mono text-blue-500 font-bold">+₹{entry.variantPrice}</td>
                       <td className="p-4 font-mono text-emerald-500 font-bold">₹{entry.basePrice + entry.variantPrice}</td>
                       <td className="p-4 text-right">
                         <button 
